@@ -1,0 +1,94 @@
+{
+  "data/glucobench/raw_data/dubosson.csv": {
+    "size_bytes": 1505508,
+    "sha256": "095d30b40579221d060d7c79626a39fc460e1b2947fa99a33ffca30d1a2772f2"
+  },
+  "data/glucobench/raw_data/weinstock.csv": {
+    "size_bytes": 124591831,
+    "sha256": "b223559214fed20543c8d8ee6480b067e7605bdc84e03e0a4cb8211ba991113b"
+  },
+  "data/glucofm/test.parquet": {
+    "size_bytes": 3825656,
+    "sha256": "d72f3b6bd3a0bd0c7715fd71b83e51a8ab8624223bea3c7b069ab0b948a8a425"
+  },
+  "data/glucofm/train.parquet": {
+    "size_bytes": 14518542,
+    "sha256": "8cee91410195d38eb8be72964d987ab5209aeb293009a9345b1c528a573bc423"
+  },
+  "data/seg_risk_table.npy": {
+    "size_bytes": 1440128,
+    "sha256": "840a3781c28e39695abb40f7350c9aaeb9a84190372ea9c0d50245e4281efc90"
+  },
+  "results/calibration_gate.json": {
+    "size_bytes": 20479,
+    "sha256": "cd142a68b8c919d2c5798cd8c07b2404cbf4295760f6f33e29bf9cc86d77cae1"
+  },
+  "results/glucobench_full_results.json": {
+    "size_bytes": 5130,
+    "sha256": "1e92f23f9359c051611b005a398531dea9f67f90f3361f445cb19a39b32c857c"
+  },
+  "results/glucofm_aux_models.pkl": {
+    "size_bytes": 17570369,
+    "sha256": "db5153baff916dfcc1b061aacbc37d7d5c7a4e9e889864e22944f0ae138034d9"
+  },
+  "results/glucofm_full_results.json": {
+    "size_bytes": 124463,
+    "sha256": "1629e897dbe5d7d17dda94caf271d91803962fd9511eca845b1d4584de882134"
+  },
+  "results/physio_kalman_ssm_glucofm.pt": {
+    "size_bytes": 1962770,
+    "sha256": "2aca77d30cba34f1f631a0fef85b59d36c7f7698a6e014382dafd79c769783be"
+  },
+  "results/summary.json": {
+    "size_bytes": 163146,
+    "sha256": "a0c3616451622182487c2b28b4e327ad18b52e90b3fa229e855d7fadfdd8c3e6"
+  },
+  "results/verification_report.json": {
+    "size_bytes": 2255,
+    "sha256": "4263621e2b86296d8e700ed965b43277ca0ca7e5ddd98160f14c78e95867dbd0"
+  },
+  "src/benchmarks.py": {
+    "size_bytes": 17056,
+    "sha256": "a1c5357b9d2fb1c98a26a285e2b8b919c72dd0017e0687db5f172a073f4820cc"
+  },
+  "src/build_summary.py": {
+    "size_bytes": 5630,
+    "sha256": "c4c9585156d0bac586f2f8cd0969b277c1eb797e02bb3f9409c688404c1cb693"
+  },
+  "src/calibration_gate.py": {
+    "size_bytes": 9310,
+    "sha256": "16f965b7a4923d08fd04cab87c8f4fa28b942f4bcc8df5f554f292f129b013dd"
+  },
+  "src/exp_glucobench_physio.py": {
+    "size_bytes": 17657,
+    "sha256": "30d3a27e8997f80079813b19cb3537ebc640b7f9a5395074e1c449b0637e3831"
+  },
+  "src/exp_glucofm_physio.py": {
+    "size_bytes": 22249,
+    "sha256": "3fbc71a48a496d0243409806a4480d6c9d989841450fc0c3262f147db41a652a"
+  },
+  "src/physio_features.py": {
+    "size_bytes": 24090,
+    "sha256": "23680f479986f4b0a0af3848ba8cdc1409e8c53b97638254af7de6fa5b029ebb"
+  },
+  "src/physio_kalman_ssm.py": {
+    "size_bytes": 11603,
+    "sha256": "7299abf4a772b52508f212ea33cff06c544849b2640a433a39bf321af65dcfda"
+  },
+  "src/train_glucobench_ssm_gpu.py": {
+    "size_bytes": 26162,
+    "sha256": "d62b5c9d6d0f496fe2863058e388fa56dfae668e42f190bb3b14c99c40f46f58"
+  },
+  "src/train_glucofm_ssm_gpu.py": {
+    "size_bytes": 36732,
+    "sha256": "4a7da0c548d9531e63ef81bf9af06be46003617f273f5ea8e9edcedadbf702fc"
+  },
+  "T1D_FORECAST_BENCHMARK_REPORT.md": {
+    "size_bytes": 21518,
+    "sha256": "8465d33be19ff19822c5b1bd16b2e9d745994bf29d07d4d0857d94c8ab8a09a5"
+  },
+  "verify_t1d_forecast.py": {
+    "size_bytes": 15474,
+    "sha256": "d28ecaebe3b146bb15058a2c75ffd8aedb91be73177c4f8af345dbc5f25640ba"
+  }
+}

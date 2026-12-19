@@ -1,0 +1,5334 @@
+{
+  "model_name": "BW-GLYCO-SSM (PhysioKalman-SSM)",
+  "date": "2026-12-17",
+  "verification": {
+    "status": "ALL_AUDITS_PASSED",
+    "elapsed_sec": 94.46,
+    "audit_1_splits": {
+      "glucofm_subjects": 529,
+      "glucofm_chronological_overlaps": 0,
+      "glucofm_min_gap_sec": 300.0,
+      "seg_table_valid": true,
+      "glucobench_splits": {
+        "dubosson": {
+          "seeds_verified": 10,
+          "ood_leak_count": 0
+        },
+        "weinstock": {
+          "seeds_verified": 10,
+          "ood_leak_count": 0
+        }
+      }
+    },
+    "audit_2_future_perturbation_causality": {
+      "passed": true,
+      "max_pred_diff": 0.0,
+      "max_sigma_diff": 0.0,
+      "cases": [
+        {
+          "dataset": "ShanghaiT1DM",
+          "subject_id": "1011",
+          "max_pred_diff": 0.0,
+          "max_sigma_diff": 0.0
+        },
+        {
+          "dataset": "HUPA-UCM",
+          "subject_id": "HUPA0004P",
+          "max_pred_diff": 0.0,
+          "max_sigma_diff": 0.0
+        },
+        {
+          "dataset": "AZT1D",
+          "subject_id": "Subject 10",
+          "max_pred_diff": 0.0,
+          "max_sigma_diff": 0.0
+        },
+        {
+          "dataset": "D1NAMO",
+          "subject_id": "006",
+          "max_pred_diff": 0.0,
+          "max_sigma_diff": 0.0
+        }
+      ]
+    },
+    "audit_3_independent_recompute": {
+      "15m": {
+        "recomputed_rmse": 7.17,
+        "reported_rmse": 7.17,
+        "abs_diff": 0.0,
+        "recomputed_mae": 4.81,
+        "recomputed_ceg_a": 98.52,
+        "recomputed_seg_norisk": 97.82,
+        "recomputed_pi80_cov": 80.07
+      },
+      "30m": {
+        "recomputed_rmse": 13.96,
+        "reported_rmse": 13.96,
+        "abs_diff": 0.0,
+        "recomputed_mae": 9.7,
+        "recomputed_ceg_a": 92.49,
+        "recomputed_seg_norisk": 92.69,
+        "recomputed_pi80_cov": 80.38
+      },
+      "60m": {
+        "recomputed_rmse": 23.14,
+        "reported_rmse": 23.14,
+        "abs_diff": 0.0,
+        "recomputed_mae": 16.76,
+        "recomputed_ceg_a": 79.71,
+        "recomputed_seg_norisk": 83.67,
+        "recomputed_pi80_cov": 81.04
+      },
+      "90m": {
+        "recomputed_rmse": 28.31,
+        "reported_rmse": 28.31,
+        "abs_diff": 0.0,
+        "recomputed_mae": 21.09,
+        "recomputed_ceg_a": 71.77,
+        "recomputed_seg_norisk": 77.99,
+        "recomputed_pi80_cov": 81.12
+      }
+    },
+    "audit_4_manifest_count": 19
+  },
+  "calibration_gate": {
+    "glucobench": {
+      "dubosson": {
+        "in_len": 12,
+        "id_median_rmse": 12.2576,
+        "id_median_mae": 10.0148,
+        "od_median_rmse": 15.748,
+        "od_median_mae": 12.1199,
+        "id_mean_mse": 613.1401,
+        "od_mean_mse": 689.0803,
+        "published": {
+          "id_rmse": 12.07,
+          "id_mae": 9.97,
+          "od_rmse": 15.69,
+          "od_mae": 11.9,
+          "id_mean_mse": 611.15,
+          "od_mean_mse": 683.94
+        }
+      },
+      "weinstock": {
+        "in_len": 84,
+        "id_median_rmse": 13.5256,
+        "id_median_mae": 11.3581,
+        "od_median_rmse": 15.3382,
+        "od_median_mae": 12.9231,
+        "id_mean_mse": 624.7557,
+        "od_mean_mse": 738.2633,
+        "published": {
+          "id_rmse": 13.6,
+          "id_mae": 11.46,
+          "od_rmse": 15.58,
+          "od_mae": 13.09,
+          "id_mean_mse": 622.69,
+          "od_mean_mse": 741.62
+        }
+      }
+    },
+    "glucofm": {
+      "persistence": {
+        "15m": {
+          "overall_open_n": 315,
+          "overall_open_rmse": 10.43,
+          "overall_open_mae": 7.2,
+          "overall_open_ceg_a": 96.67,
+          "overall_open_seg_norisk": 95.86,
+          "t1d_6set_subj_mean_rmse": 12.94,
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "rmse": 13.88,
+              "rmse_std": 2.24,
+              "mae": 9.94,
+              "ceg_a": 94.28,
+              "seg_norisk": 93.87
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "rmse": 10.29,
+              "rmse_std": 1.97,
+              "mae": 6.6,
+              "ceg_a": 95.94,
+              "seg_norisk": 97.25
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "rmse": 12.83,
+              "rmse_std": 3.78,
+              "mae": 8.0,
+              "ceg_a": 95.05,
+              "seg_norisk": 94.82
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "rmse": 11.17,
+              "rmse_std": 2.72,
+              "mae": 7.4,
+              "ceg_a": 96.89,
+              "seg_norisk": 96.79
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "rmse": 15.0,
+              "rmse_std": 9.3,
+              "mae": 11.69,
+              "ceg_a": 93.05,
+              "seg_norisk": 88.71
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "rmse": 12.38,
+              "rmse_std": 3.43,
+              "mae": 8.65,
+              "ceg_a": 95.2,
+              "seg_norisk": 93.53
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "rmse": 8.93,
+              "rmse_std": 3.99,
+              "mae": 6.12,
+              "ceg_a": 95.99,
+              "seg_norisk": 94.91
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "rmse": 8.98,
+              "rmse_std": 2.88,
+              "mae": 6.69,
+              "ceg_a": 98.24,
+              "seg_norisk": 96.25
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 100,
+              "rmse": 8.17,
+              "rmse_std": 2.49,
+              "mae": 5.74,
+              "ceg_a": 99.0,
+              "seg_norisk": 97.96
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "rmse": 14.47,
+              "rmse_std": 3.02,
+              "mae": 10.21,
+              "ceg_a": 93.06,
+              "seg_norisk": 92.64
+            }
+          }
+        },
+        "30m": {
+          "overall_open_n": 314,
+          "overall_open_rmse": 18.07,
+          "overall_open_mae": 12.67,
+          "overall_open_ceg_a": 87.53,
+          "overall_open_seg_norisk": 88.59,
+          "t1d_6set_subj_mean_rmse": 22.76,
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "rmse": 23.1,
+              "rmse_std": 3.52,
+              "mae": 16.95,
+              "ceg_a": 81.91,
+              "seg_norisk": 83.82
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "rmse": 16.92,
+              "rmse_std": 3.47,
+              "mae": 10.97,
+              "ceg_a": 86.26,
+              "seg_norisk": 92.07
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "rmse": 22.27,
+              "rmse_std": 6.47,
+              "mae": 14.12,
+              "ceg_a": 85.19,
+              "seg_norisk": 86.96
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "rmse": 17.98,
+              "rmse_std": 4.71,
+              "mae": 11.98,
+              "ceg_a": 89.91,
+              "seg_norisk": 91.13
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "rmse": 28.25,
+              "rmse_std": 17.61,
+              "mae": 22.65,
+              "ceg_a": 69.64,
+              "seg_norisk": 72.27
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "rmse": 22.36,
+              "rmse_std": 6.39,
+              "mae": 15.96,
+              "ceg_a": 82.85,
+              "seg_norisk": 83.22
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "rmse": 13.93,
+              "rmse_std": 6.85,
+              "mae": 9.88,
+              "ceg_a": 88.15,
+              "seg_norisk": 89.28
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "rmse": 16.97,
+              "rmse_std": 5.69,
+              "mae": 12.72,
+              "ceg_a": 89.76,
+              "seg_norisk": 88.32
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "rmse": 15.28,
+              "rmse_std": 4.63,
+              "mae": 10.76,
+              "ceg_a": 91.79,
+              "seg_norisk": 91.78
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "rmse": 25.23,
+              "rmse_std": 5.42,
+              "mae": 18.1,
+              "ceg_a": 79.51,
+              "seg_norisk": 81.79
+            }
+          }
+        },
+        "60m": {
+          "overall_open_n": 313,
+          "overall_open_rmse": 28.37,
+          "overall_open_mae": 20.4,
+          "overall_open_ceg_a": 74.0,
+          "overall_open_seg_norisk": 77.82,
+          "t1d_6set_subj_mean_rmse": 37.44,
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "rmse": 36.74,
+              "rmse_std": 5.65,
+              "mae": 27.66,
+              "ceg_a": 62.3,
+              "seg_norisk": 68.72
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "rmse": 22.7,
+              "rmse_std": 5.33,
+              "mae": 15.2,
+              "ceg_a": 78.94,
+              "seg_norisk": 86.51
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "rmse": 35.95,
+              "rmse_std": 10.46,
+              "mae": 23.32,
+              "ceg_a": 71.51,
+              "seg_norisk": 76.16
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "rmse": 24.87,
+              "rmse_std": 7.97,
+              "mae": 17.09,
+              "ceg_a": 81.61,
+              "seg_norisk": 84.34
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "rmse": 49.55,
+              "rmse_std": 29.88,
+              "mae": 41.64,
+              "ceg_a": 43.92,
+              "seg_norisk": 43.09
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "rmse": 37.83,
+              "rmse_std": 11.02,
+              "mae": 27.53,
+              "ceg_a": 66.89,
+              "seg_norisk": 68.5
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "rmse": 19.17,
+              "rmse_std": 11.02,
+              "mae": 14.03,
+              "ceg_a": 78.43,
+              "seg_norisk": 83.09
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "rmse": 29.78,
+              "rmse_std": 10.89,
+              "mae": 22.63,
+              "ceg_a": 70.5,
+              "seg_norisk": 74.7
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "rmse": 25.55,
+              "rmse_std": 8.4,
+              "mae": 18.23,
+              "ceg_a": 77.66,
+              "seg_norisk": 80.63
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "rmse": 40.04,
+              "rmse_std": 8.37,
+              "mae": 29.49,
+              "ceg_a": 61.2,
+              "seg_norisk": 67.03
+            }
+          }
+        },
+        "90m": {
+          "overall_open_n": 313,
+          "overall_open_rmse": 35.13,
+          "overall_open_mae": 25.8,
+          "overall_open_ceg_a": 65.82,
+          "overall_open_seg_norisk": 71.18,
+          "t1d_6set_subj_mean_rmse": 47.52,
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "rmse": 45.91,
+              "rmse_std": 7.53,
+              "mae": 34.98,
+              "ceg_a": 52.14,
+              "seg_norisk": 59.74
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "rmse": 24.26,
+              "rmse_std": 6.58,
+              "mae": 16.7,
+              "ceg_a": 76.11,
+              "seg_norisk": 85.21
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "rmse": 44.92,
+              "rmse_std": 13.11,
+              "mae": 29.57,
+              "ceg_a": 64.65,
+              "seg_norisk": 69.77
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "rmse": 29.02,
+              "rmse_std": 10.54,
+              "mae": 20.56,
+              "ceg_a": 75.18,
+              "seg_norisk": 79.63
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "rmse": 63.84,
+              "rmse_std": 38.85,
+              "mae": 53.4,
+              "ceg_a": 41.11,
+              "seg_norisk": 41.85
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "rmse": 48.98,
+              "rmse_std": 14.11,
+              "mae": 36.33,
+              "ceg_a": 55.07,
+              "seg_norisk": 58.16
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "rmse": 22.15,
+              "rmse_std": 13.81,
+              "mae": 16.7,
+              "ceg_a": 72.73,
+              "seg_norisk": 78.94
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "rmse": 39.94,
+              "rmse_std": 15.38,
+              "mae": 30.69,
+              "ceg_a": 58.43,
+              "seg_norisk": 64.15
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "rmse": 32.54,
+              "rmse_std": 11.35,
+              "mae": 23.77,
+              "ceg_a": 68.24,
+              "seg_norisk": 73.01
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "rmse": 49.43,
+              "rmse_std": 10.14,
+              "mae": 37.05,
+              "ceg_a": 50.84,
+              "seg_norisk": 58.27
+            }
+          }
+        }
+      },
+      "ridge_48lag": {
+        "15m": {
+          "overall_open_n": 315,
+          "overall_open_rmse": 8.23,
+          "overall_open_mae": 5.69,
+          "overall_open_ceg_a": 98.04,
+          "overall_open_seg_norisk": 97.23,
+          "t1d_6set_subj_mean_rmse": 10.14,
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "rmse": 12.31,
+              "rmse_std": 2.91,
+              "mae": 8.5,
+              "ceg_a": 95.5,
+              "seg_norisk": 95.05
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "rmse": 8.46,
+              "rmse_std": 1.43,
+              "mae": 5.65,
+              "ceg_a": 97.78,
+              "seg_norisk": 98.25
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "rmse": 10.3,
+              "rmse_std": 3.33,
+              "mae": 6.56,
+              "ceg_a": 97.1,
+              "seg_norisk": 96.51
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "rmse": 9.86,
+              "rmse_std": 2.31,
+              "mae": 6.66,
+              "ceg_a": 97.73,
+              "seg_norisk": 97.76
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "rmse": 9.63,
+              "rmse_std": 5.73,
+              "mae": 7.16,
+              "ceg_a": 98.46,
+              "seg_norisk": 95.43
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "rmse": 9.24,
+              "rmse_std": 3.53,
+              "mae": 6.17,
+              "ceg_a": 98.04,
+              "seg_norisk": 96.23
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "rmse": 8.49,
+              "rmse_std": 3.73,
+              "mae": 5.91,
+              "ceg_a": 96.54,
+              "seg_norisk": 95.23
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "rmse": 5.69,
+              "rmse_std": 1.47,
+              "mae": 4.36,
+              "ceg_a": 99.73,
+              "seg_norisk": 98.25
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 100,
+              "rmse": 5.31,
+              "rmse_std": 1.47,
+              "mae": 3.85,
+              "ceg_a": 99.84,
+              "seg_norisk": 99.05
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "rmse": 11.4,
+              "rmse_std": 2.28,
+              "mae": 7.87,
+              "ceg_a": 96.24,
+              "seg_norisk": 95.38
+            }
+          }
+        },
+        "30m": {
+          "overall_open_n": 314,
+          "overall_open_rmse": 15.86,
+          "overall_open_mae": 11.33,
+          "overall_open_ceg_a": 90.35,
+          "overall_open_seg_norisk": 90.52,
+          "t1d_6set_subj_mean_rmse": 19.24,
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "rmse": 20.76,
+              "rmse_std": 3.6,
+              "mae": 14.92,
+              "ceg_a": 85.55,
+              "seg_norisk": 86.88
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "rmse": 16.11,
+              "rmse_std": 2.68,
+              "mae": 10.85,
+              "ceg_a": 88.06,
+              "seg_norisk": 92.29
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "rmse": 19.18,
+              "rmse_std": 5.33,
+              "mae": 12.9,
+              "ceg_a": 88.85,
+              "seg_norisk": 89.08
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "rmse": 17.42,
+              "rmse_std": 4.19,
+              "mae": 11.77,
+              "ceg_a": 90.47,
+              "seg_norisk": 91.89
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "rmse": 20.7,
+              "rmse_std": 12.67,
+              "mae": 16.32,
+              "ceg_a": 81.82,
+              "seg_norisk": 82.9
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "rmse": 18.56,
+              "rmse_std": 5.31,
+              "mae": 13.39,
+              "ceg_a": 88.01,
+              "seg_norisk": 86.41
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "rmse": 14.61,
+              "rmse_std": 6.19,
+              "mae": 10.65,
+              "ceg_a": 86.62,
+              "seg_norisk": 88.76
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "rmse": 13.36,
+              "rmse_std": 3.7,
+              "mae": 10.38,
+              "ceg_a": 94.06,
+              "seg_norisk": 90.51
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "rmse": 12.1,
+              "rmse_std": 3.21,
+              "mae": 8.86,
+              "ceg_a": 95.79,
+              "seg_norisk": 94.08
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "rmse": 21.64,
+              "rmse_std": 4.58,
+              "mae": 15.49,
+              "ceg_a": 84.16,
+              "seg_norisk": 85.7
+            }
+          }
+        },
+        "60m": {
+          "overall_open_n": 313,
+          "overall_open_rmse": 26.22,
+          "overall_open_mae": 19.67,
+          "overall_open_ceg_a": 74.21,
+          "overall_open_seg_norisk": 78.98,
+          "t1d_6set_subj_mean_rmse": 33.28,
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "rmse": 32.82,
+              "rmse_std": 4.93,
+              "mae": 24.72,
+              "ceg_a": 66.71,
+              "seg_norisk": 73.25
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "rmse": 22.77,
+              "rmse_std": 3.58,
+              "mae": 16.46,
+              "ceg_a": 76.21,
+              "seg_norisk": 86.38
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "rmse": 32.42,
+              "rmse_std": 8.34,
+              "mae": 23.09,
+              "ceg_a": 73.84,
+              "seg_norisk": 77.08
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "rmse": 24.27,
+              "rmse_std": 6.38,
+              "mae": 17.18,
+              "ceg_a": 81.95,
+              "seg_norisk": 85.44
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "rmse": 39.57,
+              "rmse_std": 22.01,
+              "mae": 33.04,
+              "ceg_a": 52.82,
+              "seg_norisk": 59.23
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "rmse": 34.03,
+              "rmse_std": 8.85,
+              "mae": 25.73,
+              "ceg_a": 67.7,
+              "seg_norisk": 70.42
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "rmse": 21.01,
+              "rmse_std": 8.71,
+              "mae": 16.49,
+              "ceg_a": 72.02,
+              "seg_norisk": 80.72
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "rmse": 26.86,
+              "rmse_std": 8.15,
+              "mae": 21.19,
+              "ceg_a": 69.05,
+              "seg_norisk": 73.07
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "rmse": 22.57,
+              "rmse_std": 6.21,
+              "mae": 16.99,
+              "ceg_a": 78.89,
+              "seg_norisk": 81.48
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "rmse": 35.83,
+              "rmse_std": 7.37,
+              "mae": 26.73,
+              "ceg_a": 64.15,
+              "seg_norisk": 71.08
+            }
+          }
+        },
+        "90m": {
+          "overall_open_n": 313,
+          "overall_open_rmse": 32.32,
+          "overall_open_mae": 25.11,
+          "overall_open_ceg_a": 62.75,
+          "overall_open_seg_norisk": 72.72,
+          "t1d_6set_subj_mean_rmse": 42.14,
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "rmse": 39.95,
+              "rmse_std": 6.44,
+              "mae": 30.65,
+              "ceg_a": 56.55,
+              "seg_norisk": 65.02
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "rmse": 24.01,
+              "rmse_std": 4.38,
+              "mae": 18.36,
+              "ceg_a": 72.18,
+              "seg_norisk": 86.31
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "rmse": 40.44,
+              "rmse_std": 9.94,
+              "mae": 29.74,
+              "ceg_a": 63.67,
+              "seg_norisk": 69.91
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "rmse": 26.91,
+              "rmse_std": 8.23,
+              "mae": 19.83,
+              "ceg_a": 76.28,
+              "seg_norisk": 82.24
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "rmse": 51.07,
+              "rmse_std": 28.39,
+              "mae": 44.69,
+              "ceg_a": 37.52,
+              "seg_norisk": 47.64
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "rmse": 44.63,
+              "rmse_std": 11.3,
+              "mae": 34.59,
+              "ceg_a": 54.78,
+              "seg_norisk": 61.78
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "rmse": 24.7,
+              "rmse_std": 9.75,
+              "mae": 20.51,
+              "ceg_a": 58.58,
+              "seg_norisk": 77.1
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "rmse": 37.19,
+              "rmse_std": 11.82,
+              "mae": 29.53,
+              "ceg_a": 53.59,
+              "seg_norisk": 62.16
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "rmse": 29.22,
+              "rmse_std": 8.71,
+              "mae": 22.73,
+              "ceg_a": 64.92,
+              "seg_norisk": 74.13
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "rmse": 43.48,
+              "rmse_std": 8.66,
+              "mae": 33.24,
+              "ceg_a": 53.49,
+              "seg_norisk": 62.83
+            }
+          }
+        }
+      }
+    }
+  },
+  "glucofm_bench": {
+    "w_ssm_val": [
+      0.30000000000000004,
+      0.45,
+      0.45,
+      0.45
+    ],
+    "pi80_q_base": [
+      0.9475640129735668,
+      0.977100555739075,
+      0.9957614622027892,
+      1.015998312363262
+    ],
+    "pi80_q_rls": [
+      0.9591505419988322,
+      0.9966160946252302,
+      1.0157440437723448,
+      1.044649238366651
+    ],
+    "learned_taus_min": [
+      5.865913391113281,
+      7.312648296356201,
+      9.656814575195312,
+      11.830682754516602,
+      14.731507301330566,
+      17.71221923828125
+    ],
+    "models": {
+      "S0_Base_Ridge": {
+        "15m": {
+          "overall_open_n_subj": 315,
+          "overall_open_n_win": 497581,
+          "overall_open_rmse": 8.19,
+          "overall_open_rmse_std": 3.47,
+          "overall_open_mae": 5.67,
+          "overall_open_ceg_a": 98.05,
+          "overall_open_seg_norisk": 97.2,
+          "overall_open_seg_risk": 0.0935,
+          "overall_open_pi80_cov": 81.31,
+          "t1d_6set_subj_mean_rmse": 10.12,
+          "t1d_6set_dataset_mean_rmse": 9.76,
+          "hypo_lt70_f1": 0.78,
+          "hypo_lt70_prec": 0.7995,
+          "hypo_lt70_rec": 0.7614,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 8.28,
+            "target_70_180": 9.49,
+            "hyper_gt180": 12.04
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53838,
+              "rmse": 12.24,
+              "rmse_std": 2.87,
+              "mae": 8.47,
+              "ceg_a": 95.57,
+              "seg_norisk": 95.09,
+              "seg_risk": 0.131,
+              "pi80_cov": 67.32
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4831,
+              "rmse": 8.42,
+              "rmse_std": 1.45,
+              "mae": 5.6,
+              "ceg_a": 97.83,
+              "seg_norisk": 98.26,
+              "seg_risk": 0.0798,
+              "pi80_cov": 80.56
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 217003,
+              "rmse": 10.26,
+              "rmse_std": 3.28,
+              "mae": 6.5,
+              "ceg_a": 97.11,
+              "seg_norisk": 96.61,
+              "seg_risk": 0.0954,
+              "pi80_cov": 76.38
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18871,
+              "rmse": 9.81,
+              "rmse_std": 2.3,
+              "mae": 6.61,
+              "ceg_a": 97.77,
+              "seg_norisk": 97.74,
+              "seg_risk": 0.0941,
+              "pi80_cov": 76.14
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 532,
+              "rmse": 9.68,
+              "rmse_std": 5.67,
+              "mae": 7.25,
+              "ceg_a": 98.24,
+              "seg_norisk": 94.61,
+              "seg_risk": 0.1209,
+              "pi80_cov": 72.83
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58239,
+              "rmse": 9.23,
+              "rmse_std": 3.39,
+              "mae": 6.24,
+              "ceg_a": 98.01,
+              "seg_norisk": 96.05,
+              "seg_risk": 0.1056,
+              "pi80_cov": 79.62
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7553,
+              "rmse": 8.36,
+              "rmse_std": 3.51,
+              "mae": 5.81,
+              "ceg_a": 96.52,
+              "seg_norisk": 95.19,
+              "seg_risk": 0.1163,
+              "pi80_cov": 79.81
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7519,
+              "rmse": 5.77,
+              "rmse_std": 1.53,
+              "mae": 4.45,
+              "ceg_a": 99.74,
+              "seg_norisk": 98.08,
+              "seg_risk": 0.0802,
+              "pi80_cov": 88.5
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 100,
+              "n_windows": 52886,
+              "rmse": 5.3,
+              "rmse_std": 1.49,
+              "mae": 3.84,
+              "ceg_a": 99.84,
+              "seg_norisk": 99.06,
+              "seg_risk": 0.0664,
+              "pi80_cov": 91.02
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76309,
+              "rmse": 11.39,
+              "rmse_std": 2.29,
+              "mae": 7.88,
+              "ceg_a": 96.27,
+              "seg_norisk": 95.36,
+              "seg_risk": 0.1235,
+              "pi80_cov": 70.14
+            }
+          }
+        },
+        "30m": {
+          "overall_open_n_subj": 314,
+          "overall_open_n_win": 496362,
+          "overall_open_rmse": 15.75,
+          "overall_open_rmse_std": 5.64,
+          "overall_open_mae": 11.24,
+          "overall_open_ceg_a": 90.38,
+          "overall_open_seg_norisk": 90.55,
+          "overall_open_seg_risk": 0.1816,
+          "overall_open_pi80_cov": 74.07,
+          "t1d_6set_subj_mean_rmse": 19.22,
+          "t1d_6set_dataset_mean_rmse": 19.03,
+          "hypo_lt70_f1": 0.5416,
+          "hypo_lt70_prec": 0.6429,
+          "hypo_lt70_rec": 0.4679,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 16.96,
+            "target_70_180": 16.91,
+            "hyper_gt180": 23.54
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53706,
+              "rmse": 20.64,
+              "rmse_std": 3.58,
+              "mae": 14.9,
+              "ceg_a": 85.67,
+              "seg_norisk": 86.94,
+              "seg_risk": 0.2259,
+              "pi80_cov": 61.72
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4780,
+              "rmse": 15.96,
+              "rmse_std": 2.71,
+              "mae": 10.65,
+              "ceg_a": 88.43,
+              "seg_norisk": 92.46,
+              "seg_risk": 0.1498,
+              "pi80_cov": 75.1
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216943,
+              "rmse": 19.05,
+              "rmse_std": 5.31,
+              "mae": 12.71,
+              "ceg_a": 88.82,
+              "seg_norisk": 89.4,
+              "seg_risk": 0.1833,
+              "pi80_cov": 69.61
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18736,
+              "rmse": 17.27,
+              "rmse_std": 4.17,
+              "mae": 11.62,
+              "ceg_a": 90.55,
+              "seg_norisk": 92.01,
+              "seg_risk": 0.1638,
+              "pi80_cov": 73.47
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 511,
+              "rmse": 20.79,
+              "rmse_std": 12.48,
+              "mae": 16.56,
+              "ceg_a": 80.3,
+              "seg_norisk": 81.68,
+              "seg_risk": 0.2677,
+              "pi80_cov": 57.6
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58164,
+              "rmse": 18.6,
+              "rmse_std": 5.22,
+              "mae": 13.55,
+              "ceg_a": 87.66,
+              "seg_norisk": 85.8,
+              "seg_risk": 0.2238,
+              "pi80_cov": 66.73
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7393,
+              "rmse": 14.26,
+              "rmse_std": 5.99,
+              "mae": 10.29,
+              "ceg_a": 86.87,
+              "seg_norisk": 89.16,
+              "seg_risk": 0.2032,
+              "pi80_cov": 76.81
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7480,
+              "rmse": 13.51,
+              "rmse_std": 3.82,
+              "mae": 10.56,
+              "ceg_a": 93.67,
+              "seg_norisk": 89.52,
+              "seg_risk": 0.1884,
+              "pi80_cov": 74.16
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 52587,
+              "rmse": 12.03,
+              "rmse_std": 3.28,
+              "mae": 8.78,
+              "ceg_a": 95.9,
+              "seg_norisk": 94.19,
+              "seg_risk": 0.1455,
+              "pi80_cov": 82.21
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76062,
+              "rmse": 21.59,
+              "rmse_std": 4.58,
+              "mae": 15.51,
+              "ceg_a": 84.17,
+              "seg_norisk": 85.71,
+              "seg_risk": 0.238,
+              "pi80_cov": 60.48
+            }
+          }
+        },
+        "60m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 493932,
+          "overall_open_rmse": 25.88,
+          "overall_open_rmse_std": 9.46,
+          "overall_open_mae": 19.35,
+          "overall_open_ceg_a": 74.94,
+          "overall_open_seg_norisk": 79.34,
+          "overall_open_seg_risk": 0.2998,
+          "overall_open_pi80_cov": 71.5,
+          "t1d_6set_subj_mean_rmse": 33.27,
+          "t1d_6set_dataset_mean_rmse": 33.63,
+          "hypo_lt70_f1": 0.2115,
+          "hypo_lt70_prec": 0.4949,
+          "hypo_lt70_rec": 0.1345,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 37.02,
+            "target_70_180": 26.2,
+            "hyper_gt180": 42.78
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53442,
+              "rmse": 32.64,
+              "rmse_std": 4.97,
+              "mae": 24.66,
+              "ceg_a": 66.78,
+              "seg_norisk": 73.51,
+              "seg_risk": 0.3579,
+              "pi80_cov": 58.72
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4678,
+              "rmse": 22.18,
+              "rmse_std": 3.67,
+              "mae": 15.77,
+              "ceg_a": 77.68,
+              "seg_norisk": 86.75,
+              "seg_risk": 0.2139,
+              "pi80_cov": 78.11
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216823,
+              "rmse": 32.1,
+              "rmse_std": 8.42,
+              "mae": 22.65,
+              "ceg_a": 73.97,
+              "seg_norisk": 77.45,
+              "seg_risk": 0.3111,
+              "pi80_cov": 65.94
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18466,
+              "rmse": 23.81,
+              "rmse_std": 6.29,
+              "mae": 16.71,
+              "ceg_a": 82.61,
+              "seg_norisk": 85.92,
+              "seg_risk": 0.232,
+              "pi80_cov": 77.11
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 469,
+              "rmse": 39.86,
+              "rmse_std": 21.62,
+              "mae": 33.54,
+              "ceg_a": 50.05,
+              "seg_norisk": 56.13,
+              "seg_risk": 0.5294,
+              "pi80_cov": 43.37
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58014,
+              "rmse": 34.22,
+              "rmse_std": 8.8,
+              "mae": 26.14,
+              "ceg_a": 67.1,
+              "seg_norisk": 70.41,
+              "seg_risk": 0.4117,
+              "pi80_cov": 57.05
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 7075,
+              "rmse": 19.96,
+              "rmse_std": 8.91,
+              "mae": 15.34,
+              "ceg_a": 75.1,
+              "seg_norisk": 81.88,
+              "seg_risk": 0.2786,
+              "pi80_cov": 80.08
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7402,
+              "rmse": 27.26,
+              "rmse_std": 8.57,
+              "mae": 21.58,
+              "ceg_a": 67.88,
+              "seg_norisk": 72.62,
+              "seg_risk": 0.3633,
+              "pi80_cov": 63.2
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51993,
+              "rmse": 22.34,
+              "rmse_std": 6.43,
+              "mae": 16.74,
+              "ceg_a": 79.7,
+              "seg_norisk": 81.91,
+              "seg_risk": 0.27,
+              "pi80_cov": 77.4
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75570,
+              "rmse": 35.68,
+              "rmse_std": 7.37,
+              "mae": 26.77,
+              "ceg_a": 63.78,
+              "seg_norisk": 71.18,
+              "seg_risk": 0.3897,
+              "pi80_cov": 56.38
+            }
+          }
+        },
+        "90m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 491521,
+          "overall_open_rmse": 31.73,
+          "overall_open_rmse_std": 12.65,
+          "overall_open_mae": 24.53,
+          "overall_open_ceg_a": 64.83,
+          "overall_open_seg_norisk": 73.08,
+          "overall_open_seg_risk": 0.37,
+          "overall_open_pi80_cov": 72.98,
+          "t1d_6set_subj_mean_rmse": 42.11,
+          "t1d_6set_dataset_mean_rmse": 42.87,
+          "hypo_lt70_f1": 0.1046,
+          "hypo_lt70_prec": 0.5996,
+          "hypo_lt70_rec": 0.0573,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 52.07,
+            "target_70_180": 30.81,
+            "hyper_gt180": 55.6
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53178,
+              "rmse": 39.7,
+              "rmse_std": 6.56,
+              "mae": 30.56,
+              "ceg_a": 56.61,
+              "seg_norisk": 65.43,
+              "seg_risk": 0.437,
+              "pi80_cov": 60.91
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4576,
+              "rmse": 23.0,
+              "rmse_std": 4.57,
+              "mae": 17.33,
+              "ceg_a": 74.92,
+              "seg_norisk": 87.33,
+              "seg_risk": 0.233,
+              "pi80_cov": 85.37
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216703,
+              "rmse": 39.89,
+              "rmse_std": 10.16,
+              "mae": 29.06,
+              "ceg_a": 64.84,
+              "seg_norisk": 69.69,
+              "seg_risk": 0.3929,
+              "pi80_cov": 66.5
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18196,
+              "rmse": 26.16,
+              "rmse_std": 8.06,
+              "mae": 19.06,
+              "ceg_a": 77.7,
+              "seg_norisk": 83.03,
+              "seg_risk": 0.2651,
+              "pi80_cov": 81.55
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 427,
+              "rmse": 51.71,
+              "rmse_std": 28.14,
+              "mae": 45.2,
+              "ceg_a": 36.63,
+              "seg_norisk": 43.63,
+              "seg_risk": 0.6714,
+              "pi80_cov": 38.85
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 57864,
+              "rmse": 44.91,
+              "rmse_std": 11.43,
+              "mae": 35.16,
+              "ceg_a": 54.49,
+              "seg_norisk": 60.99,
+              "seg_risk": 0.5342,
+              "pi80_cov": 54.84
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 6773,
+              "rmse": 22.86,
+              "rmse_std": 10.33,
+              "mae": 18.5,
+              "ceg_a": 65.2,
+              "seg_norisk": 79.27,
+              "seg_risk": 0.3193,
+              "pi80_cov": 84.53
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7324,
+              "rmse": 37.74,
+              "rmse_std": 12.56,
+              "mae": 30.1,
+              "ceg_a": 54.13,
+              "seg_norisk": 61.22,
+              "seg_risk": 0.4834,
+              "pi80_cov": 60.03
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51399,
+              "rmse": 28.76,
+              "rmse_std": 9.08,
+              "mae": 22.28,
+              "ceg_a": 67.16,
+              "seg_norisk": 74.32,
+              "seg_risk": 0.3483,
+              "pi80_cov": 77.16
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75081,
+              "rmse": 43.27,
+              "rmse_std": 8.74,
+              "mae": 33.29,
+              "ceg_a": 53.06,
+              "seg_norisk": 62.6,
+              "seg_risk": 0.4718,
+              "pi80_cov": 57.61
+            }
+          }
+        }
+      },
+      "S1_CID_Ridge": {
+        "15m": {
+          "overall_open_n_subj": 315,
+          "overall_open_n_win": 497581,
+          "overall_open_rmse": 7.8,
+          "overall_open_rmse_std": 3.51,
+          "overall_open_mae": 5.36,
+          "overall_open_ceg_a": 98.19,
+          "overall_open_seg_norisk": 97.35,
+          "overall_open_seg_risk": 0.0892,
+          "overall_open_pi80_cov": 82.75,
+          "t1d_6set_subj_mean_rmse": 9.7,
+          "t1d_6set_dataset_mean_rmse": 9.32,
+          "hypo_lt70_f1": 0.7947,
+          "hypo_lt70_prec": 0.8269,
+          "hypo_lt70_rec": 0.7649,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 8.34,
+            "target_70_180": 9.18,
+            "hyper_gt180": 11.71
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53838,
+              "rmse": 11.84,
+              "rmse_std": 2.54,
+              "mae": 8.21,
+              "ceg_a": 95.9,
+              "seg_norisk": 95.38,
+              "seg_risk": 0.1265,
+              "pi80_cov": 68.19
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4831,
+              "rmse": 8.15,
+              "rmse_std": 1.44,
+              "mae": 5.52,
+              "ceg_a": 98.04,
+              "seg_norisk": 98.37,
+              "seg_risk": 0.0794,
+              "pi80_cov": 80.86
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 217003,
+              "rmse": 9.91,
+              "rmse_std": 3.3,
+              "mae": 6.14,
+              "ceg_a": 97.24,
+              "seg_norisk": 96.84,
+              "seg_risk": 0.0898,
+              "pi80_cov": 77.43
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18871,
+              "rmse": 9.74,
+              "rmse_std": 2.24,
+              "mae": 6.59,
+              "ceg_a": 97.89,
+              "seg_norisk": 97.79,
+              "seg_risk": 0.093,
+              "pi80_cov": 76.21
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 532,
+              "rmse": 9.05,
+              "rmse_std": 5.41,
+              "mae": 6.8,
+              "ceg_a": 98.56,
+              "seg_norisk": 93.46,
+              "seg_risk": 0.1244,
+              "pi80_cov": 73.23
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58239,
+              "rmse": 8.68,
+              "rmse_std": 3.21,
+              "mae": 5.7,
+              "ceg_a": 98.12,
+              "seg_norisk": 96.22,
+              "seg_risk": 0.099,
+              "pi80_cov": 82.08
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7553,
+              "rmse": 8.2,
+              "rmse_std": 3.48,
+              "mae": 5.62,
+              "ceg_a": 96.79,
+              "seg_norisk": 95.64,
+              "seg_risk": 0.1132,
+              "pi80_cov": 81.0
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7519,
+              "rmse": 5.17,
+              "rmse_std": 1.51,
+              "mae": 3.94,
+              "ceg_a": 99.81,
+              "seg_norisk": 98.04,
+              "seg_risk": 0.0717,
+              "pi80_cov": 91.29
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 100,
+              "n_windows": 52886,
+              "rmse": 4.67,
+              "rmse_std": 1.35,
+              "mae": 3.37,
+              "ceg_a": 99.88,
+              "seg_norisk": 99.2,
+              "seg_risk": 0.0599,
+              "pi80_cov": 93.37
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76309,
+              "rmse": 11.25,
+              "rmse_std": 2.31,
+              "mae": 7.74,
+              "ceg_a": 96.32,
+              "seg_norisk": 95.46,
+              "seg_risk": 0.1212,
+              "pi80_cov": 70.78
+            }
+          }
+        },
+        "30m": {
+          "overall_open_n_subj": 314,
+          "overall_open_n_win": 496362,
+          "overall_open_rmse": 15.2,
+          "overall_open_rmse_std": 5.54,
+          "overall_open_mae": 10.79,
+          "overall_open_ceg_a": 91.03,
+          "overall_open_seg_norisk": 91.14,
+          "overall_open_seg_risk": 0.1739,
+          "overall_open_pi80_cov": 75.34,
+          "t1d_6set_subj_mean_rmse": 18.54,
+          "t1d_6set_dataset_mean_rmse": 18.32,
+          "hypo_lt70_f1": 0.5605,
+          "hypo_lt70_prec": 0.7338,
+          "hypo_lt70_rec": 0.4534,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 17.68,
+            "target_70_180": 16.39,
+            "hyper_gt180": 22.99
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53706,
+              "rmse": 20.1,
+              "rmse_std": 3.28,
+              "mae": 14.5,
+              "ceg_a": 86.12,
+              "seg_norisk": 87.41,
+              "seg_risk": 0.2185,
+              "pi80_cov": 62.54
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4780,
+              "rmse": 15.8,
+              "rmse_std": 2.65,
+              "mae": 10.6,
+              "ceg_a": 88.49,
+              "seg_norisk": 92.72,
+              "seg_risk": 0.1492,
+              "pi80_cov": 74.79
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216943,
+              "rmse": 18.48,
+              "rmse_std": 5.34,
+              "mae": 12.06,
+              "ceg_a": 89.26,
+              "seg_norisk": 89.97,
+              "seg_risk": 0.173,
+              "pi80_cov": 70.95
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18736,
+              "rmse": 17.23,
+              "rmse_std": 3.99,
+              "mae": 11.62,
+              "ceg_a": 90.58,
+              "seg_norisk": 92.1,
+              "seg_risk": 0.1629,
+              "pi80_cov": 73.31
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 511,
+              "rmse": 19.74,
+              "rmse_std": 11.31,
+              "mae": 15.67,
+              "ceg_a": 81.02,
+              "seg_norisk": 81.93,
+              "seg_risk": 0.2706,
+              "pi80_cov": 61.18
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58164,
+              "rmse": 17.71,
+              "rmse_std": 4.87,
+              "mae": 12.73,
+              "ceg_a": 88.6,
+              "seg_norisk": 86.41,
+              "seg_risk": 0.2144,
+              "pi80_cov": 69.33
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7393,
+              "rmse": 13.7,
+              "rmse_std": 5.93,
+              "mae": 9.74,
+              "ceg_a": 88.34,
+              "seg_norisk": 90.57,
+              "seg_risk": 0.1851,
+              "pi80_cov": 78.49
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7480,
+              "rmse": 12.63,
+              "rmse_std": 3.61,
+              "mae": 9.83,
+              "ceg_a": 94.59,
+              "seg_norisk": 90.27,
+              "seg_risk": 0.1767,
+              "pi80_cov": 77.36
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 52587,
+              "rmse": 11.32,
+              "rmse_std": 3.08,
+              "mae": 8.27,
+              "ceg_a": 96.55,
+              "seg_norisk": 94.74,
+              "seg_risk": 0.1388,
+              "pi80_cov": 83.65
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76062,
+              "rmse": 21.26,
+              "rmse_std": 4.45,
+              "mae": 15.24,
+              "ceg_a": 84.63,
+              "seg_norisk": 86.05,
+              "seg_risk": 0.2327,
+              "pi80_cov": 61.29
+            }
+          }
+        },
+        "60m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 493932,
+          "overall_open_rmse": 25.3,
+          "overall_open_rmse_std": 9.11,
+          "overall_open_mae": 18.81,
+          "overall_open_ceg_a": 75.93,
+          "overall_open_seg_norisk": 80.18,
+          "overall_open_seg_risk": 0.2921,
+          "overall_open_pi80_cov": 72.49,
+          "t1d_6set_subj_mean_rmse": 32.37,
+          "t1d_6set_dataset_mean_rmse": 32.62,
+          "hypo_lt70_f1": 0.1952,
+          "hypo_lt70_prec": 0.7704,
+          "hypo_lt70_rec": 0.1117,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 37.15,
+            "target_70_180": 25.5,
+            "hyper_gt180": 42.14
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53442,
+              "rmse": 32.1,
+              "rmse_std": 4.87,
+              "mae": 24.22,
+              "ceg_a": 67.54,
+              "seg_norisk": 74.33,
+              "seg_risk": 0.348,
+              "pi80_cov": 59.49
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4678,
+              "rmse": 21.95,
+              "rmse_std": 3.55,
+              "mae": 15.6,
+              "ceg_a": 77.96,
+              "seg_norisk": 87.11,
+              "seg_risk": 0.2134,
+              "pi80_cov": 77.88
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216823,
+              "rmse": 31.33,
+              "rmse_std": 8.47,
+              "mae": 21.66,
+              "ceg_a": 74.77,
+              "seg_norisk": 78.78,
+              "seg_risk": 0.2972,
+              "pi80_cov": 67.13
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18466,
+              "rmse": 23.83,
+              "rmse_std": 6.3,
+              "mae": 16.78,
+              "ceg_a": 82.4,
+              "seg_norisk": 85.82,
+              "seg_risk": 0.2332,
+              "pi80_cov": 76.62
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 469,
+              "rmse": 38.0,
+              "rmse_std": 19.54,
+              "mae": 32.31,
+              "ceg_a": 49.85,
+              "seg_norisk": 59.22,
+              "seg_risk": 0.5173,
+              "pi80_cov": 44.2
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58014,
+              "rmse": 32.96,
+              "rmse_std": 8.2,
+              "mae": 25.02,
+              "ceg_a": 68.57,
+              "seg_norisk": 71.27,
+              "seg_risk": 0.3996,
+              "pi80_cov": 60.39
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 7075,
+              "rmse": 19.47,
+              "rmse_std": 9.08,
+              "mae": 14.74,
+              "ceg_a": 76.67,
+              "seg_norisk": 82.74,
+              "seg_risk": 0.2659,
+              "pi80_cov": 81.15
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7402,
+              "rmse": 26.12,
+              "rmse_std": 8.08,
+              "mae": 20.74,
+              "ceg_a": 69.97,
+              "seg_norisk": 73.54,
+              "seg_risk": 0.3555,
+              "pi80_cov": 65.1
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51993,
+              "rmse": 21.72,
+              "rmse_std": 5.99,
+              "mae": 16.2,
+              "ceg_a": 81.09,
+              "seg_norisk": 82.98,
+              "seg_risk": 0.2629,
+              "pi80_cov": 78.58
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75570,
+              "rmse": 35.2,
+              "rmse_std": 7.04,
+              "mae": 26.34,
+              "ceg_a": 64.34,
+              "seg_norisk": 71.97,
+              "seg_risk": 0.3806,
+              "pi80_cov": 57.2
+            }
+          }
+        },
+        "90m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 491521,
+          "overall_open_rmse": 31.14,
+          "overall_open_rmse_std": 12.27,
+          "overall_open_mae": 23.93,
+          "overall_open_ceg_a": 66.23,
+          "overall_open_seg_norisk": 73.84,
+          "overall_open_seg_risk": 0.3626,
+          "overall_open_pi80_cov": 73.99,
+          "t1d_6set_subj_mean_rmse": 41.18,
+          "t1d_6set_dataset_mean_rmse": 41.83,
+          "hypo_lt70_f1": 0.0875,
+          "hypo_lt70_prec": 0.8166,
+          "hypo_lt70_rec": 0.0462,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 51.59,
+            "target_70_180": 30.15,
+            "hyper_gt180": 54.83
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53178,
+              "rmse": 39.21,
+              "rmse_std": 6.45,
+              "mae": 30.12,
+              "ceg_a": 57.33,
+              "seg_norisk": 66.29,
+              "seg_risk": 0.428,
+              "pi80_cov": 61.73
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4576,
+              "rmse": 22.92,
+              "rmse_std": 4.63,
+              "mae": 17.1,
+              "ceg_a": 74.83,
+              "seg_norisk": 86.79,
+              "seg_risk": 0.2298,
+              "pi80_cov": 85.22
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216703,
+              "rmse": 39.02,
+              "rmse_std": 10.2,
+              "mae": 27.91,
+              "ceg_a": 66.24,
+              "seg_norisk": 70.96,
+              "seg_risk": 0.3801,
+              "pi80_cov": 67.76
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18196,
+              "rmse": 26.24,
+              "rmse_std": 8.17,
+              "mae": 19.09,
+              "ceg_a": 77.86,
+              "seg_norisk": 82.81,
+              "seg_risk": 0.2648,
+              "pi80_cov": 81.3
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 427,
+              "rmse": 49.88,
+              "rmse_std": 25.76,
+              "mae": 44.08,
+              "ceg_a": 36.72,
+              "seg_norisk": 43.18,
+              "seg_risk": 0.6664,
+              "pi80_cov": 39.22
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 57864,
+              "rmse": 43.55,
+              "rmse_std": 10.65,
+              "mae": 33.87,
+              "ceg_a": 55.89,
+              "seg_norisk": 62.55,
+              "seg_risk": 0.5193,
+              "pi80_cov": 58.06
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 6773,
+              "rmse": 22.16,
+              "rmse_std": 10.89,
+              "mae": 17.73,
+              "ceg_a": 68.03,
+              "seg_norisk": 80.04,
+              "seg_risk": 0.3085,
+              "pi80_cov": 84.98
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7324,
+              "rmse": 36.43,
+              "rmse_std": 12.01,
+              "mae": 29.21,
+              "ceg_a": 55.76,
+              "seg_norisk": 62.72,
+              "seg_risk": 0.4739,
+              "pi80_cov": 61.55
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51399,
+              "rmse": 28.21,
+              "rmse_std": 8.57,
+              "mae": 21.69,
+              "ceg_a": 69.1,
+              "seg_norisk": 75.36,
+              "seg_risk": 0.342,
+              "pi80_cov": 78.67
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75081,
+              "rmse": 42.88,
+              "rmse_std": 8.41,
+              "mae": 32.91,
+              "ceg_a": 53.55,
+              "seg_norisk": 63.51,
+              "seg_risk": 0.4651,
+              "pi80_cov": 58.27
+            }
+          }
+        }
+      },
+      "S2_MechCircImp": {
+        "15m": {
+          "overall_open_n_subj": 315,
+          "overall_open_n_win": 497581,
+          "overall_open_rmse": 7.77,
+          "overall_open_rmse_std": 3.47,
+          "overall_open_mae": 5.36,
+          "overall_open_ceg_a": 98.24,
+          "overall_open_seg_norisk": 97.38,
+          "overall_open_seg_risk": 0.0885,
+          "overall_open_pi80_cov": 82.81,
+          "t1d_6set_subj_mean_rmse": 9.68,
+          "t1d_6set_dataset_mean_rmse": 9.32,
+          "hypo_lt70_f1": 0.7824,
+          "hypo_lt70_prec": 0.8403,
+          "hypo_lt70_rec": 0.732,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 8.59,
+            "target_70_180": 9.13,
+            "hyper_gt180": 11.69
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53838,
+              "rmse": 11.79,
+              "rmse_std": 2.53,
+              "mae": 8.18,
+              "ceg_a": 95.91,
+              "seg_norisk": 95.35,
+              "seg_risk": 0.1259,
+              "pi80_cov": 68.31
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4831,
+              "rmse": 8.06,
+              "rmse_std": 1.4,
+              "mae": 5.45,
+              "ceg_a": 98.23,
+              "seg_norisk": 98.47,
+              "seg_risk": 0.0765,
+              "pi80_cov": 81.4
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 217003,
+              "rmse": 9.89,
+              "rmse_std": 3.28,
+              "mae": 6.14,
+              "ceg_a": 97.25,
+              "seg_norisk": 96.77,
+              "seg_risk": 0.0907,
+              "pi80_cov": 77.39
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18871,
+              "rmse": 9.61,
+              "rmse_std": 2.25,
+              "mae": 6.51,
+              "ceg_a": 97.99,
+              "seg_norisk": 97.87,
+              "seg_risk": 0.0905,
+              "pi80_cov": 76.47
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 532,
+              "rmse": 9.21,
+              "rmse_std": 5.51,
+              "mae": 6.9,
+              "ceg_a": 98.46,
+              "seg_norisk": 95.02,
+              "seg_risk": 0.1243,
+              "pi80_cov": 74.04
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58239,
+              "rmse": 8.68,
+              "rmse_std": 3.1,
+              "mae": 5.7,
+              "ceg_a": 98.18,
+              "seg_norisk": 96.17,
+              "seg_risk": 0.1,
+              "pi80_cov": 82.05
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7553,
+              "rmse": 8.07,
+              "rmse_std": 3.46,
+              "mae": 5.57,
+              "ceg_a": 96.99,
+              "seg_norisk": 95.56,
+              "seg_risk": 0.1099,
+              "pi80_cov": 81.4
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7519,
+              "rmse": 5.15,
+              "rmse_std": 1.28,
+              "mae": 4.0,
+              "ceg_a": 99.81,
+              "seg_norisk": 98.09,
+              "seg_risk": 0.0732,
+              "pi80_cov": 91.14
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 100,
+              "n_windows": 52886,
+              "rmse": 4.73,
+              "rmse_std": 1.4,
+              "mae": 3.42,
+              "ceg_a": 99.87,
+              "seg_norisk": 99.19,
+              "seg_risk": 0.0604,
+              "pi80_cov": 93.16
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76309,
+              "rmse": 11.22,
+              "rmse_std": 2.3,
+              "mae": 7.75,
+              "ceg_a": 96.31,
+              "seg_norisk": 95.41,
+              "seg_risk": 0.1215,
+              "pi80_cov": 70.59
+            }
+          }
+        },
+        "30m": {
+          "overall_open_n_subj": 314,
+          "overall_open_n_win": 496362,
+          "overall_open_rmse": 15.04,
+          "overall_open_rmse_std": 5.52,
+          "overall_open_mae": 10.69,
+          "overall_open_ceg_a": 91.28,
+          "overall_open_seg_norisk": 91.27,
+          "overall_open_seg_risk": 0.172,
+          "overall_open_pi80_cov": 75.66,
+          "t1d_6set_subj_mean_rmse": 18.49,
+          "t1d_6set_dataset_mean_rmse": 18.35,
+          "hypo_lt70_f1": 0.5099,
+          "hypo_lt70_prec": 0.7791,
+          "hypo_lt70_rec": 0.379,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 18.33,
+            "target_70_180": 16.17,
+            "hyper_gt180": 22.96
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53706,
+              "rmse": 19.89,
+              "rmse_std": 3.26,
+              "mae": 14.32,
+              "ceg_a": 86.32,
+              "seg_norisk": 87.61,
+              "seg_risk": 0.2153,
+              "pi80_cov": 62.99
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4780,
+              "rmse": 15.41,
+              "rmse_std": 2.57,
+              "mae": 10.35,
+              "ceg_a": 89.2,
+              "seg_norisk": 93.28,
+              "seg_risk": 0.1433,
+              "pi80_cov": 75.81
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216943,
+              "rmse": 18.37,
+              "rmse_std": 5.28,
+              "mae": 11.99,
+              "ceg_a": 89.39,
+              "seg_norisk": 89.86,
+              "seg_risk": 0.1735,
+              "pi80_cov": 71.29
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18736,
+              "rmse": 16.78,
+              "rmse_std": 3.99,
+              "mae": 11.35,
+              "ceg_a": 91.15,
+              "seg_norisk": 92.53,
+              "seg_risk": 0.1576,
+              "pi80_cov": 73.93
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 511,
+              "rmse": 20.37,
+              "rmse_std": 11.71,
+              "mae": 16.16,
+              "ceg_a": 82.0,
+              "seg_norisk": 81.97,
+              "seg_risk": 0.2604,
+              "pi80_cov": 59.47
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58164,
+              "rmse": 17.65,
+              "rmse_std": 4.67,
+              "mae": 12.71,
+              "ceg_a": 88.52,
+              "seg_norisk": 86.14,
+              "seg_risk": 0.216,
+              "pi80_cov": 69.12
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7393,
+              "rmse": 13.32,
+              "rmse_std": 6.0,
+              "mae": 9.53,
+              "ceg_a": 89.01,
+              "seg_norisk": 90.64,
+              "seg_risk": 0.1833,
+              "pi80_cov": 79.63
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7480,
+              "rmse": 12.68,
+              "rmse_std": 3.36,
+              "mae": 9.91,
+              "ceg_a": 94.15,
+              "seg_norisk": 90.2,
+              "seg_risk": 0.181,
+              "pi80_cov": 76.97
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 52587,
+              "rmse": 11.31,
+              "rmse_std": 3.12,
+              "mae": 8.26,
+              "ceg_a": 96.58,
+              "seg_norisk": 94.83,
+              "seg_risk": 0.138,
+              "pi80_cov": 83.69
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76062,
+              "rmse": 21.15,
+              "rmse_std": 4.42,
+              "mae": 15.19,
+              "ceg_a": 84.61,
+              "seg_norisk": 86.19,
+              "seg_risk": 0.2312,
+              "pi80_cov": 61.2
+            }
+          }
+        },
+        "60m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 493932,
+          "overall_open_rmse": 24.8,
+          "overall_open_rmse_std": 9.24,
+          "overall_open_mae": 18.42,
+          "overall_open_ceg_a": 76.59,
+          "overall_open_seg_norisk": 80.95,
+          "overall_open_seg_risk": 0.2855,
+          "overall_open_pi80_cov": 73.34,
+          "t1d_6set_subj_mean_rmse": 32.16,
+          "t1d_6set_dataset_mean_rmse": 32.6,
+          "hypo_lt70_f1": 0.1545,
+          "hypo_lt70_prec": 0.8388,
+          "hypo_lt70_rec": 0.0851,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 38.11,
+            "target_70_180": 24.95,
+            "hyper_gt180": 41.84
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53442,
+              "rmse": 31.47,
+              "rmse_std": 4.85,
+              "mae": 23.61,
+              "ceg_a": 68.7,
+              "seg_norisk": 75.23,
+              "seg_risk": 0.3384,
+              "pi80_cov": 60.78
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4678,
+              "rmse": 21.22,
+              "rmse_std": 3.42,
+              "mae": 15.17,
+              "ceg_a": 78.35,
+              "seg_norisk": 88.41,
+              "seg_risk": 0.2047,
+              "pi80_cov": 79.18
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216823,
+              "rmse": 30.96,
+              "rmse_std": 8.37,
+              "mae": 21.34,
+              "ceg_a": 75.0,
+              "seg_norisk": 79.21,
+              "seg_risk": 0.2937,
+              "pi80_cov": 67.7
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18466,
+              "rmse": 22.85,
+              "rmse_std": 6.4,
+              "mae": 16.13,
+              "ceg_a": 83.17,
+              "seg_norisk": 86.83,
+              "seg_risk": 0.2226,
+              "pi80_cov": 77.77
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 469,
+              "rmse": 39.37,
+              "rmse_std": 19.97,
+              "mae": 33.57,
+              "ceg_a": 48.8,
+              "seg_norisk": 61.04,
+              "seg_risk": 0.5163,
+              "pi80_cov": 44.25
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58014,
+              "rmse": 32.86,
+              "rmse_std": 8.09,
+              "mae": 24.92,
+              "ceg_a": 68.77,
+              "seg_norisk": 71.27,
+              "seg_risk": 0.4008,
+              "pi80_cov": 59.89
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 7075,
+              "rmse": 18.75,
+              "rmse_std": 9.03,
+              "mae": 14.19,
+              "ceg_a": 76.77,
+              "seg_norisk": 83.79,
+              "seg_risk": 0.2591,
+              "pi80_cov": 82.29
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7402,
+              "rmse": 26.14,
+              "rmse_std": 7.93,
+              "mae": 20.78,
+              "ceg_a": 69.94,
+              "seg_norisk": 73.84,
+              "seg_risk": 0.359,
+              "pi80_cov": 64.67
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51993,
+              "rmse": 21.28,
+              "rmse_std": 6.02,
+              "mae": 15.79,
+              "ceg_a": 82.26,
+              "seg_norisk": 83.65,
+              "seg_risk": 0.2552,
+              "pi80_cov": 79.65
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75570,
+              "rmse": 34.82,
+              "rmse_std": 6.9,
+              "mae": 26.04,
+              "ceg_a": 65.06,
+              "seg_norisk": 72.72,
+              "seg_risk": 0.3743,
+              "pi80_cov": 57.58
+            }
+          }
+        },
+        "90m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 491521,
+          "overall_open_rmse": 30.27,
+          "overall_open_rmse_std": 12.48,
+          "overall_open_mae": 23.18,
+          "overall_open_ceg_a": 67.43,
+          "overall_open_seg_norisk": 74.97,
+          "overall_open_seg_risk": 0.3506,
+          "overall_open_pi80_cov": 75.05,
+          "t1d_6set_subj_mean_rmse": 40.73,
+          "t1d_6set_dataset_mean_rmse": 41.64,
+          "hypo_lt70_f1": 0.0703,
+          "hypo_lt70_prec": 0.8878,
+          "hypo_lt70_rec": 0.0366,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 52.29,
+            "target_70_180": 29.39,
+            "hyper_gt180": 54.02
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53178,
+              "rmse": 38.12,
+              "rmse_std": 6.36,
+              "mae": 29.06,
+              "ceg_a": 59.73,
+              "seg_norisk": 67.48,
+              "seg_risk": 0.4128,
+              "pi80_cov": 63.22
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4576,
+              "rmse": 22.26,
+              "rmse_std": 4.48,
+              "mae": 16.82,
+              "ceg_a": 75.1,
+              "seg_norisk": 87.31,
+              "seg_risk": 0.2244,
+              "pi80_cov": 85.68
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216703,
+              "rmse": 38.32,
+              "rmse_std": 10.14,
+              "mae": 27.25,
+              "ceg_a": 66.49,
+              "seg_norisk": 71.79,
+              "seg_risk": 0.3727,
+              "pi80_cov": 68.33
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18196,
+              "rmse": 24.78,
+              "rmse_std": 8.11,
+              "mae": 18.1,
+              "ceg_a": 78.91,
+              "seg_norisk": 84.1,
+              "seg_risk": 0.2512,
+              "pi80_cov": 82.78
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 427,
+              "rmse": 51.53,
+              "rmse_std": 26.27,
+              "mae": 45.87,
+              "ceg_a": 33.25,
+              "seg_norisk": 46.77,
+              "seg_risk": 0.6738,
+              "pi80_cov": 39.92
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 57864,
+              "rmse": 43.3,
+              "rmse_std": 10.63,
+              "mae": 33.55,
+              "ceg_a": 56.02,
+              "seg_norisk": 63.06,
+              "seg_risk": 0.517,
+              "pi80_cov": 57.66
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 6773,
+              "rmse": 21.11,
+              "rmse_std": 10.87,
+              "mae": 16.63,
+              "ceg_a": 69.09,
+              "seg_norisk": 81.4,
+              "seg_risk": 0.2896,
+              "pi80_cov": 86.57
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7324,
+              "rmse": 36.27,
+              "rmse_std": 12.05,
+              "mae": 29.12,
+              "ceg_a": 57.17,
+              "seg_norisk": 62.94,
+              "seg_risk": 0.4728,
+              "pi80_cov": 61.21
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51399,
+              "rmse": 27.23,
+              "rmse_std": 8.5,
+              "mae": 20.77,
+              "ceg_a": 71.06,
+              "seg_norisk": 76.62,
+              "seg_risk": 0.3269,
+              "pi80_cov": 80.04
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75081,
+              "rmse": 42.31,
+              "rmse_std": 8.38,
+              "mae": 32.42,
+              "ceg_a": 54.7,
+              "seg_norisk": 64.14,
+              "seg_risk": 0.4581,
+              "pi80_cov": 58.85
+            }
+          }
+        }
+      },
+      "S3a_PhysioResidual_LGBM": {
+        "15m": {
+          "overall_open_n_subj": 315,
+          "overall_open_n_win": 497581,
+          "overall_open_rmse": 7.21,
+          "overall_open_rmse_std": 3.33,
+          "overall_open_mae": 4.85,
+          "overall_open_ceg_a": 98.55,
+          "overall_open_seg_norisk": 97.78,
+          "overall_open_seg_risk": 0.0785,
+          "overall_open_pi80_cov": 82.99,
+          "t1d_6set_subj_mean_rmse": 9.08,
+          "t1d_6set_dataset_mean_rmse": 8.67,
+          "hypo_lt70_f1": 0.8142,
+          "hypo_lt70_prec": 0.8734,
+          "hypo_lt70_rec": 0.7625,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 8.8,
+            "target_70_180": 8.6,
+            "hyper_gt180": 11.24
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53838,
+              "rmse": 11.33,
+              "rmse_std": 2.4,
+              "mae": 7.87,
+              "ceg_a": 96.44,
+              "seg_norisk": 95.87,
+              "seg_risk": 0.1204,
+              "pi80_cov": 66.77
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4831,
+              "rmse": 7.25,
+              "rmse_std": 1.22,
+              "mae": 4.9,
+              "ceg_a": 98.69,
+              "seg_norisk": 98.77,
+              "seg_risk": 0.0688,
+              "pi80_cov": 82.38
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 217003,
+              "rmse": 9.4,
+              "rmse_std": 3.24,
+              "mae": 5.63,
+              "ceg_a": 97.54,
+              "seg_norisk": 97.18,
+              "seg_risk": 0.0821,
+              "pi80_cov": 76.88
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18871,
+              "rmse": 8.9,
+              "rmse_std": 2.16,
+              "mae": 6.0,
+              "ceg_a": 98.55,
+              "seg_norisk": 98.27,
+              "seg_risk": 0.083,
+              "pi80_cov": 76.73
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 532,
+              "rmse": 8.29,
+              "rmse_std": 5.02,
+              "mae": 6.06,
+              "ceg_a": 98.46,
+              "seg_norisk": 96.67,
+              "seg_risk": 0.1018,
+              "pi80_cov": 78.97
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58239,
+              "rmse": 7.92,
+              "rmse_std": 2.9,
+              "mae": 4.87,
+              "ceg_a": 98.29,
+              "seg_norisk": 96.86,
+              "seg_risk": 0.0855,
+              "pi80_cov": 83.5
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7553,
+              "rmse": 7.71,
+              "rmse_std": 3.07,
+              "mae": 5.32,
+              "ceg_a": 97.77,
+              "seg_norisk": 95.86,
+              "seg_risk": 0.1048,
+              "pi80_cov": 79.75
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7519,
+              "rmse": 4.36,
+              "rmse_std": 1.05,
+              "mae": 3.18,
+              "ceg_a": 99.85,
+              "seg_norisk": 98.63,
+              "seg_risk": 0.0585,
+              "pi80_cov": 93.26
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 100,
+              "n_windows": 52886,
+              "rmse": 4.22,
+              "rmse_std": 1.27,
+              "mae": 2.89,
+              "ceg_a": 99.87,
+              "seg_norisk": 99.45,
+              "seg_risk": 0.0473,
+              "pi80_cov": 93.86
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76309,
+              "rmse": 10.74,
+              "rmse_std": 2.16,
+              "mae": 7.3,
+              "ceg_a": 96.66,
+              "seg_norisk": 95.87,
+              "seg_risk": 0.1141,
+              "pi80_cov": 70.1
+            }
+          }
+        },
+        "30m": {
+          "overall_open_n_subj": 314,
+          "overall_open_n_win": 496362,
+          "overall_open_rmse": 14.07,
+          "overall_open_rmse_std": 5.37,
+          "overall_open_mae": 9.83,
+          "overall_open_ceg_a": 92.21,
+          "overall_open_seg_norisk": 92.5,
+          "overall_open_seg_risk": 0.1563,
+          "overall_open_pi80_cov": 76.42,
+          "t1d_6set_subj_mean_rmse": 17.42,
+          "t1d_6set_dataset_mean_rmse": 17.23,
+          "hypo_lt70_f1": 0.6285,
+          "hypo_lt70_prec": 0.8723,
+          "hypo_lt70_rec": 0.4912,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 18.53,
+            "target_70_180": 15.21,
+            "hyper_gt180": 22.15
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53706,
+              "rmse": 19.11,
+              "rmse_std": 3.1,
+              "mae": 13.75,
+              "ceg_a": 87.19,
+              "seg_norisk": 88.68,
+              "seg_risk": 0.205,
+              "pi80_cov": 62.55
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4780,
+              "rmse": 14.25,
+              "rmse_std": 2.42,
+              "mae": 9.52,
+              "ceg_a": 90.82,
+              "seg_norisk": 94.43,
+              "seg_risk": 0.1327,
+              "pi80_cov": 76.6
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216943,
+              "rmse": 17.52,
+              "rmse_std": 5.14,
+              "mae": 10.9,
+              "ceg_a": 90.15,
+              "seg_norisk": 91.23,
+              "seg_risk": 0.1547,
+              "pi80_cov": 71.61
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18736,
+              "rmse": 15.6,
+              "rmse_std": 3.95,
+              "mae": 10.47,
+              "ceg_a": 92.52,
+              "seg_norisk": 93.71,
+              "seg_risk": 0.1432,
+              "pi80_cov": 75.1
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 511,
+              "rmse": 19.09,
+              "rmse_std": 11.56,
+              "mae": 14.94,
+              "ceg_a": 85.32,
+              "seg_norisk": 85.44,
+              "seg_risk": 0.24,
+              "pi80_cov": 60.74
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58164,
+              "rmse": 16.28,
+              "rmse_std": 4.59,
+              "mae": 11.28,
+              "ceg_a": 90.24,
+              "seg_norisk": 87.85,
+              "seg_risk": 0.1941,
+              "pi80_cov": 71.18
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7393,
+              "rmse": 12.86,
+              "rmse_std": 5.68,
+              "mae": 9.23,
+              "ceg_a": 88.96,
+              "seg_norisk": 90.91,
+              "seg_risk": 0.1782,
+              "pi80_cov": 78.43
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7480,
+              "rmse": 11.05,
+              "rmse_std": 2.94,
+              "mae": 8.28,
+              "ceg_a": 95.8,
+              "seg_norisk": 93.28,
+              "seg_risk": 0.1475,
+              "pi80_cov": 81.59
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 52587,
+              "rmse": 10.34,
+              "rmse_std": 2.93,
+              "mae": 7.32,
+              "ceg_a": 97.25,
+              "seg_norisk": 96.1,
+              "seg_risk": 0.118,
+              "pi80_cov": 84.87
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76062,
+              "rmse": 20.32,
+              "rmse_std": 4.13,
+              "mae": 14.46,
+              "ceg_a": 85.66,
+              "seg_norisk": 87.33,
+              "seg_risk": 0.2199,
+              "pi80_cov": 61.45
+            }
+          }
+        },
+        "60m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 493932,
+          "overall_open_rmse": 23.33,
+          "overall_open_rmse_std": 8.95,
+          "overall_open_mae": 17.01,
+          "overall_open_ceg_a": 79.08,
+          "overall_open_seg_norisk": 83.32,
+          "overall_open_seg_risk": 0.2597,
+          "overall_open_pi80_cov": 73.52,
+          "t1d_6set_subj_mean_rmse": 30.38,
+          "t1d_6set_dataset_mean_rmse": 30.71,
+          "hypo_lt70_f1": 0.4166,
+          "hypo_lt70_prec": 0.8813,
+          "hypo_lt70_rec": 0.2728,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 37.37,
+            "target_70_180": 23.41,
+            "hyper_gt180": 40.19
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53442,
+              "rmse": 30.05,
+              "rmse_std": 4.78,
+              "mae": 22.46,
+              "ceg_a": 71.0,
+              "seg_norisk": 76.87,
+              "seg_risk": 0.3223,
+              "pi80_cov": 60.46
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4678,
+              "rmse": 19.91,
+              "rmse_std": 3.79,
+              "mae": 14.25,
+              "ceg_a": 79.91,
+              "seg_norisk": 89.42,
+              "seg_risk": 0.189,
+              "pi80_cov": 78.58
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216823,
+              "rmse": 29.42,
+              "rmse_std": 8.05,
+              "mae": 19.15,
+              "ceg_a": 76.96,
+              "seg_norisk": 81.44,
+              "seg_risk": 0.2611,
+              "pi80_cov": 68.38
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18466,
+              "rmse": 21.25,
+              "rmse_std": 6.44,
+              "mae": 14.97,
+              "ceg_a": 85.12,
+              "seg_norisk": 88.5,
+              "seg_risk": 0.2045,
+              "pi80_cov": 78.11
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 469,
+              "rmse": 37.13,
+              "rmse_std": 19.44,
+              "mae": 30.96,
+              "ceg_a": 52.98,
+              "seg_norisk": 59.94,
+              "seg_risk": 0.4875,
+              "pi80_cov": 46.77
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58014,
+              "rmse": 30.92,
+              "rmse_std": 8.17,
+              "mae": 22.79,
+              "ceg_a": 70.19,
+              "seg_norisk": 73.48,
+              "seg_risk": 0.3674,
+              "pi80_cov": 61.15
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 7075,
+              "rmse": 18.0,
+              "rmse_std": 9.05,
+              "mae": 13.63,
+              "ceg_a": 77.71,
+              "seg_norisk": 84.67,
+              "seg_risk": 0.2459,
+              "pi80_cov": 81.26
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7402,
+              "rmse": 23.31,
+              "rmse_std": 7.09,
+              "mae": 17.73,
+              "ceg_a": 79.22,
+              "seg_norisk": 80.82,
+              "seg_risk": 0.296,
+              "pi80_cov": 70.09
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51993,
+              "rmse": 19.81,
+              "rmse_std": 5.55,
+              "mae": 14.29,
+              "ceg_a": 85.43,
+              "seg_norisk": 87.35,
+              "seg_risk": 0.2221,
+              "pi80_cov": 79.49
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75570,
+              "rmse": 33.43,
+              "rmse_std": 6.44,
+              "mae": 24.86,
+              "ceg_a": 67.26,
+              "seg_norisk": 74.31,
+              "seg_risk": 0.3577,
+              "pi80_cov": 57.4
+            }
+          }
+        },
+        "90m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 491521,
+          "overall_open_rmse": 28.53,
+          "overall_open_rmse_std": 11.98,
+          "overall_open_mae": 21.42,
+          "overall_open_ceg_a": 70.99,
+          "overall_open_seg_norisk": 77.6,
+          "overall_open_seg_risk": 0.3189,
+          "overall_open_pi80_cov": 75.77,
+          "t1d_6set_subj_mean_rmse": 38.46,
+          "t1d_6set_dataset_mean_rmse": 39.19,
+          "hypo_lt70_f1": 0.293,
+          "hypo_lt70_prec": 0.8573,
+          "hypo_lt70_rec": 0.1767,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 50.29,
+            "target_70_180": 27.65,
+            "hyper_gt180": 51.51
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53178,
+              "rmse": 36.24,
+              "rmse_std": 6.37,
+              "mae": 27.57,
+              "ceg_a": 62.44,
+              "seg_norisk": 69.13,
+              "seg_risk": 0.3924,
+              "pi80_cov": 63.7
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4576,
+              "rmse": 21.29,
+              "rmse_std": 4.71,
+              "mae": 16.09,
+              "ceg_a": 75.6,
+              "seg_norisk": 88.53,
+              "seg_risk": 0.21,
+              "pi80_cov": 84.76
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216703,
+              "rmse": 36.26,
+              "rmse_std": 9.8,
+              "mae": 24.22,
+              "ceg_a": 69.93,
+              "seg_norisk": 74.61,
+              "seg_risk": 0.3289,
+              "pi80_cov": 69.7
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18196,
+              "rmse": 23.28,
+              "rmse_std": 7.96,
+              "mae": 17.02,
+              "ceg_a": 80.92,
+              "seg_norisk": 86.22,
+              "seg_risk": 0.2315,
+              "pi80_cov": 83.11
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 427,
+              "rmse": 48.37,
+              "rmse_std": 25.52,
+              "mae": 42.14,
+              "ceg_a": 42.34,
+              "seg_norisk": 51.4,
+              "seg_risk": 0.6109,
+              "pi80_cov": 46.72
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 57864,
+              "rmse": 40.99,
+              "rmse_std": 10.97,
+              "mae": 30.95,
+              "ceg_a": 59.7,
+              "seg_norisk": 64.31,
+              "seg_risk": 0.4819,
+              "pi80_cov": 60.37
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 6773,
+              "rmse": 20.56,
+              "rmse_std": 11.13,
+              "mae": 16.16,
+              "ceg_a": 70.24,
+              "seg_norisk": 81.67,
+              "seg_risk": 0.279,
+              "pi80_cov": 85.44
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7324,
+              "rmse": 32.67,
+              "rmse_std": 10.67,
+              "mae": 25.18,
+              "ceg_a": 65.07,
+              "seg_norisk": 70.29,
+              "seg_risk": 0.4013,
+              "pi80_cov": 67.38
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51399,
+              "rmse": 25.25,
+              "rmse_std": 7.77,
+              "mae": 18.69,
+              "ceg_a": 76.41,
+              "seg_norisk": 80.87,
+              "seg_risk": 0.2823,
+              "pi80_cov": 80.48
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75081,
+              "rmse": 40.61,
+              "rmse_std": 8.06,
+              "mae": 30.95,
+              "ceg_a": 57.23,
+              "seg_norisk": 65.61,
+              "seg_risk": 0.4388,
+              "pi80_cov": 59.18
+            }
+          }
+        }
+      },
+      "S3b_PhysioKalman_SSM_GPU": {
+        "15m": {
+          "overall_open_n_subj": 315,
+          "overall_open_n_win": 497581,
+          "overall_open_rmse": 7.26,
+          "overall_open_rmse_std": 3.36,
+          "overall_open_mae": 4.88,
+          "overall_open_ceg_a": 98.46,
+          "overall_open_seg_norisk": 97.71,
+          "overall_open_seg_risk": 0.0795,
+          "overall_open_pi80_cov": 79.67,
+          "t1d_6set_subj_mean_rmse": 9.13,
+          "t1d_6set_dataset_mean_rmse": 8.76,
+          "hypo_lt70_f1": 0.8315,
+          "hypo_lt70_prec": 0.8584,
+          "hypo_lt70_rec": 0.8063,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 8.68,
+            "target_70_180": 8.64,
+            "hyper_gt180": 11.35
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53838,
+              "rmse": 11.39,
+              "rmse_std": 2.4,
+              "mae": 7.92,
+              "ceg_a": 96.4,
+              "seg_norisk": 95.81,
+              "seg_risk": 0.1211,
+              "pi80_cov": 69.66
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4831,
+              "rmse": 7.36,
+              "rmse_std": 1.32,
+              "mae": 4.94,
+              "ceg_a": 98.62,
+              "seg_norisk": 98.85,
+              "seg_risk": 0.0675,
+              "pi80_cov": 78.97
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 217003,
+              "rmse": 9.44,
+              "rmse_std": 3.29,
+              "mae": 5.61,
+              "ceg_a": 97.53,
+              "seg_norisk": 97.18,
+              "seg_risk": 0.0809,
+              "pi80_cov": 78.49
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18871,
+              "rmse": 9.01,
+              "rmse_std": 2.21,
+              "mae": 6.07,
+              "ceg_a": 98.52,
+              "seg_norisk": 98.23,
+              "seg_risk": 0.0831,
+              "pi80_cov": 75.82
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 532,
+              "rmse": 8.55,
+              "rmse_std": 4.93,
+              "mae": 6.08,
+              "ceg_a": 98.02,
+              "seg_norisk": 95.16,
+              "seg_risk": 0.1132,
+              "pi80_cov": 81.1
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58239,
+              "rmse": 7.9,
+              "rmse_std": 2.88,
+              "mae": 4.81,
+              "ceg_a": 98.34,
+              "seg_norisk": 96.87,
+              "seg_risk": 0.0833,
+              "pi80_cov": 81.77
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7553,
+              "rmse": 7.71,
+              "rmse_std": 3.18,
+              "mae": 5.3,
+              "ceg_a": 97.33,
+              "seg_norisk": 95.78,
+              "seg_risk": 0.1056,
+              "pi80_cov": 76.92
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7519,
+              "rmse": 4.43,
+              "rmse_std": 1.12,
+              "mae": 3.19,
+              "ceg_a": 99.82,
+              "seg_norisk": 98.61,
+              "seg_risk": 0.0599,
+              "pi80_cov": 85.42
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 100,
+              "n_windows": 52886,
+              "rmse": 4.26,
+              "rmse_std": 1.23,
+              "mae": 2.95,
+              "ceg_a": 99.88,
+              "seg_norisk": 99.41,
+              "seg_risk": 0.0496,
+              "pi80_cov": 85.75
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76309,
+              "rmse": 10.84,
+              "rmse_std": 2.23,
+              "mae": 7.33,
+              "ceg_a": 96.52,
+              "seg_norisk": 95.82,
+              "seg_risk": 0.1145,
+              "pi80_cov": 70.83
+            }
+          }
+        },
+        "30m": {
+          "overall_open_n_subj": 314,
+          "overall_open_n_win": 496362,
+          "overall_open_rmse": 14.05,
+          "overall_open_rmse_std": 5.39,
+          "overall_open_mae": 9.74,
+          "overall_open_ceg_a": 92.52,
+          "overall_open_seg_norisk": 92.67,
+          "overall_open_seg_risk": 0.1545,
+          "overall_open_pi80_cov": 80.22,
+          "t1d_6set_subj_mean_rmse": 17.43,
+          "t1d_6set_dataset_mean_rmse": 17.23,
+          "hypo_lt70_f1": 0.6817,
+          "hypo_lt70_prec": 0.8274,
+          "hypo_lt70_rec": 0.5796,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 17.65,
+            "target_70_180": 15.22,
+            "hyper_gt180": 22.33
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53706,
+              "rmse": 19.17,
+              "rmse_std": 3.18,
+              "mae": 13.74,
+              "ceg_a": 87.4,
+              "seg_norisk": 88.63,
+              "seg_risk": 0.2056,
+              "pi80_cov": 73.64
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4780,
+              "rmse": 14.13,
+              "rmse_std": 2.76,
+              "mae": 9.35,
+              "ceg_a": 91.75,
+              "seg_norisk": 94.7,
+              "seg_risk": 0.1282,
+              "pi80_cov": 81.85
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216943,
+              "rmse": 17.53,
+              "rmse_std": 5.22,
+              "mae": 10.76,
+              "ceg_a": 90.19,
+              "seg_norisk": 91.36,
+              "seg_risk": 0.1507,
+              "pi80_cov": 78.87
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18736,
+              "rmse": 15.61,
+              "rmse_std": 4.07,
+              "mae": 10.44,
+              "ceg_a": 92.56,
+              "seg_norisk": 93.55,
+              "seg_risk": 0.1431,
+              "pi80_cov": 81.23
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 511,
+              "rmse": 19.04,
+              "rmse_std": 11.54,
+              "mae": 14.59,
+              "ceg_a": 83.13,
+              "seg_norisk": 83.93,
+              "seg_risk": 0.2487,
+              "pi80_cov": 72.59
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58164,
+              "rmse": 16.2,
+              "rmse_std": 4.52,
+              "mae": 11.07,
+              "ceg_a": 91.04,
+              "seg_norisk": 88.98,
+              "seg_risk": 0.1862,
+              "pi80_cov": 77.2
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7393,
+              "rmse": 12.59,
+              "rmse_std": 5.65,
+              "mae": 8.95,
+              "ceg_a": 90.22,
+              "seg_norisk": 91.55,
+              "seg_risk": 0.1686,
+              "pi80_cov": 82.75
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7480,
+              "rmse": 11.04,
+              "rmse_std": 2.98,
+              "mae": 8.12,
+              "ceg_a": 95.86,
+              "seg_norisk": 93.73,
+              "seg_risk": 0.1443,
+              "pi80_cov": 81.51
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 52587,
+              "rmse": 10.42,
+              "rmse_std": 2.88,
+              "mae": 7.38,
+              "ceg_a": 97.26,
+              "seg_norisk": 96.11,
+              "seg_risk": 0.1206,
+              "pi80_cov": 82.96
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76062,
+              "rmse": 20.39,
+              "rmse_std": 4.19,
+              "mae": 14.41,
+              "ceg_a": 86.0,
+              "seg_norisk": 87.36,
+              "seg_risk": 0.2185,
+              "pi80_cov": 70.95
+            }
+          }
+        },
+        "60m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 493932,
+          "overall_open_rmse": 23.32,
+          "overall_open_rmse_std": 9.14,
+          "overall_open_mae": 16.8,
+          "overall_open_ceg_a": 79.8,
+          "overall_open_seg_norisk": 83.49,
+          "overall_open_seg_risk": 0.2547,
+          "overall_open_pi80_cov": 80.98,
+          "t1d_6set_subj_mean_rmse": 30.42,
+          "t1d_6set_dataset_mean_rmse": 30.8,
+          "hypo_lt70_f1": 0.524,
+          "hypo_lt70_prec": 0.8285,
+          "hypo_lt70_rec": 0.3831,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 35.84,
+            "target_70_180": 23.45,
+            "hyper_gt180": 40.6
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53442,
+              "rmse": 30.16,
+              "rmse_std": 4.77,
+              "mae": 22.47,
+              "ceg_a": 71.11,
+              "seg_norisk": 76.69,
+              "seg_risk": 0.3232,
+              "pi80_cov": 75.15
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4678,
+              "rmse": 19.22,
+              "rmse_std": 4.19,
+              "mae": 13.38,
+              "ceg_a": 81.68,
+              "seg_norisk": 90.54,
+              "seg_risk": 0.1765,
+              "pi80_cov": 87.36
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216823,
+              "rmse": 29.5,
+              "rmse_std": 8.14,
+              "mae": 18.79,
+              "ceg_a": 77.13,
+              "seg_norisk": 81.8,
+              "seg_risk": 0.2517,
+              "pi80_cov": 78.48
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18466,
+              "rmse": 21.11,
+              "rmse_std": 6.63,
+              "mae": 14.66,
+              "ceg_a": 86.06,
+              "seg_norisk": 88.76,
+              "seg_risk": 0.1989,
+              "pi80_cov": 86.77
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 469,
+              "rmse": 37.63,
+              "rmse_std": 21.36,
+              "mae": 31.62,
+              "ceg_a": 54.36,
+              "seg_norisk": 60.93,
+              "seg_risk": 0.4825,
+              "pi80_cov": 62.17
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58014,
+              "rmse": 30.73,
+              "rmse_std": 7.99,
+              "mae": 22.22,
+              "ceg_a": 71.76,
+              "seg_norisk": 73.92,
+              "seg_risk": 0.3549,
+              "pi80_cov": 71.5
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 7075,
+              "rmse": 17.44,
+              "rmse_std": 9.2,
+              "mae": 13.0,
+              "ceg_a": 80.3,
+              "seg_norisk": 85.61,
+              "seg_risk": 0.2304,
+              "pi80_cov": 87.89
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7402,
+              "rmse": 23.17,
+              "rmse_std": 7.2,
+              "mae": 17.29,
+              "ceg_a": 79.86,
+              "seg_norisk": 81.59,
+              "seg_risk": 0.2871,
+              "pi80_cov": 76.29
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51993,
+              "rmse": 20.16,
+              "rmse_std": 5.54,
+              "mae": 14.46,
+              "ceg_a": 85.01,
+              "seg_norisk": 86.85,
+              "seg_risk": 0.225,
+              "pi80_cov": 81.96
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75570,
+              "rmse": 33.61,
+              "rmse_std": 6.57,
+              "mae": 24.74,
+              "ceg_a": 67.85,
+              "seg_norisk": 74.28,
+              "seg_risk": 0.355,
+              "pi80_cov": 71.28
+            }
+          }
+        },
+        "90m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 491521,
+          "overall_open_rmse": 28.61,
+          "overall_open_rmse_std": 12.35,
+          "overall_open_mae": 21.17,
+          "overall_open_ceg_a": 72.11,
+          "overall_open_seg_norisk": 77.72,
+          "overall_open_seg_risk": 0.3142,
+          "overall_open_pi80_cov": 81.02,
+          "t1d_6set_subj_mean_rmse": 38.69,
+          "t1d_6set_dataset_mean_rmse": 39.55,
+          "hypo_lt70_f1": 0.4462,
+          "hypo_lt70_prec": 0.8261,
+          "hypo_lt70_rec": 0.3057,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 48.13,
+            "target_70_180": 27.58,
+            "hyper_gt180": 52.44
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53178,
+              "rmse": 36.61,
+              "rmse_std": 6.32,
+              "mae": 27.7,
+              "ceg_a": 62.38,
+              "seg_norisk": 68.84,
+              "seg_risk": 0.3938,
+              "pi80_cov": 76.06
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4576,
+              "rmse": 20.27,
+              "rmse_std": 5.24,
+              "mae": 14.79,
+              "ceg_a": 79.71,
+              "seg_norisk": 89.78,
+              "seg_risk": 0.1927,
+              "pi80_cov": 89.85
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216703,
+              "rmse": 36.44,
+              "rmse_std": 9.89,
+              "mae": 23.73,
+              "ceg_a": 70.45,
+              "seg_norisk": 75.45,
+              "seg_risk": 0.315,
+              "pi80_cov": 78.99
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18196,
+              "rmse": 23.19,
+              "rmse_std": 8.28,
+              "mae": 16.6,
+              "ceg_a": 82.87,
+              "seg_norisk": 86.27,
+              "seg_risk": 0.2244,
+              "pi80_cov": 89.14
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 427,
+              "rmse": 50.18,
+              "rmse_std": 29.54,
+              "mae": 43.55,
+              "ceg_a": 45.58,
+              "seg_norisk": 48.67,
+              "seg_risk": 0.647,
+              "pi80_cov": 56.66
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 57864,
+              "rmse": 40.93,
+              "rmse_std": 10.48,
+              "mae": 30.37,
+              "ceg_a": 60.21,
+              "seg_norisk": 64.35,
+              "seg_risk": 0.4697,
+              "pi80_cov": 68.14
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 6773,
+              "rmse": 19.77,
+              "rmse_std": 11.34,
+              "mae": 15.26,
+              "ceg_a": 73.64,
+              "seg_norisk": 82.55,
+              "seg_risk": 0.2654,
+              "pi80_cov": 89.38
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7324,
+              "rmse": 32.29,
+              "rmse_std": 10.88,
+              "mae": 24.41,
+              "ceg_a": 66.68,
+              "seg_norisk": 71.73,
+              "seg_risk": 0.3904,
+              "pi80_cov": 73.14
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51399,
+              "rmse": 25.83,
+              "rmse_std": 7.66,
+              "mae": 18.97,
+              "ceg_a": 75.99,
+              "seg_norisk": 80.42,
+              "seg_risk": 0.285,
+              "pi80_cov": 81.13
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75081,
+              "rmse": 40.88,
+              "rmse_std": 8.21,
+              "mae": 30.78,
+              "ceg_a": 58.11,
+              "seg_norisk": 66.18,
+              "seg_risk": 0.4336,
+              "pi80_cov": 71.77
+            }
+          }
+        }
+      },
+      "S3c_BW_GLYCO_SSM_Hybrid": {
+        "15m": {
+          "overall_open_n_subj": 315,
+          "overall_open_n_win": 497581,
+          "overall_open_rmse": 7.17,
+          "overall_open_rmse_std": 3.33,
+          "overall_open_mae": 4.81,
+          "overall_open_ceg_a": 98.52,
+          "overall_open_seg_norisk": 97.82,
+          "overall_open_seg_risk": 0.0779,
+          "overall_open_pi80_cov": 80.07,
+          "t1d_6set_subj_mean_rmse": 9.03,
+          "t1d_6set_dataset_mean_rmse": 8.64,
+          "hypo_lt70_f1": 0.8226,
+          "hypo_lt70_prec": 0.8731,
+          "hypo_lt70_rec": 0.7776,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 8.69,
+            "target_70_180": 8.58,
+            "hyper_gt180": 11.21
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53838,
+              "rmse": 11.3,
+              "rmse_std": 2.39,
+              "mae": 7.85,
+              "ceg_a": 96.46,
+              "seg_norisk": 95.89,
+              "seg_risk": 0.1199,
+              "pi80_cov": 69.94
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4831,
+              "rmse": 7.23,
+              "rmse_std": 1.24,
+              "mae": 4.87,
+              "ceg_a": 98.59,
+              "seg_norisk": 98.91,
+              "seg_risk": 0.0675,
+              "pi80_cov": 79.66
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 217003,
+              "rmse": 9.37,
+              "rmse_std": 3.24,
+              "mae": 5.58,
+              "ceg_a": 97.57,
+              "seg_norisk": 97.2,
+              "seg_risk": 0.0811,
+              "pi80_cov": 78.73
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18871,
+              "rmse": 8.89,
+              "rmse_std": 2.17,
+              "mae": 5.98,
+              "ceg_a": 98.52,
+              "seg_norisk": 98.28,
+              "seg_risk": 0.0825,
+              "pi80_cov": 76.29
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 532,
+              "rmse": 8.26,
+              "rmse_std": 4.89,
+              "mae": 5.99,
+              "ceg_a": 98.46,
+              "seg_norisk": 96.83,
+              "seg_risk": 0.1065,
+              "pi80_cov": 80.33
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58239,
+              "rmse": 7.85,
+              "rmse_std": 2.86,
+              "mae": 4.78,
+              "ceg_a": 98.33,
+              "seg_norisk": 96.92,
+              "seg_risk": 0.0836,
+              "pi80_cov": 81.92
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7553,
+              "rmse": 7.66,
+              "rmse_std": 3.07,
+              "mae": 5.28,
+              "ceg_a": 97.6,
+              "seg_norisk": 95.97,
+              "seg_risk": 0.1037,
+              "pi80_cov": 77.28
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7519,
+              "rmse": 4.32,
+              "rmse_std": 1.06,
+              "mae": 3.12,
+              "ceg_a": 99.85,
+              "seg_norisk": 98.71,
+              "seg_risk": 0.0573,
+              "pi80_cov": 86.14
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 100,
+              "n_windows": 52886,
+              "rmse": 4.19,
+              "rmse_std": 1.26,
+              "mae": 2.86,
+              "ceg_a": 99.88,
+              "seg_norisk": 99.44,
+              "seg_risk": 0.047,
+              "pi80_cov": 86.33
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76309,
+              "rmse": 10.72,
+              "rmse_std": 2.17,
+              "mae": 7.27,
+              "ceg_a": 96.64,
+              "seg_norisk": 95.91,
+              "seg_risk": 0.1135,
+              "pi80_cov": 70.97
+            }
+          }
+        },
+        "30m": {
+          "overall_open_n_subj": 314,
+          "overall_open_n_win": 496362,
+          "overall_open_rmse": 13.96,
+          "overall_open_rmse_std": 5.36,
+          "overall_open_mae": 9.7,
+          "overall_open_ceg_a": 92.49,
+          "overall_open_seg_norisk": 92.69,
+          "overall_open_seg_risk": 0.154,
+          "overall_open_pi80_cov": 80.38,
+          "t1d_6set_subj_mean_rmse": 17.31,
+          "t1d_6set_dataset_mean_rmse": 17.11,
+          "hypo_lt70_f1": 0.6567,
+          "hypo_lt70_prec": 0.862,
+          "hypo_lt70_rec": 0.5304,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 18.0,
+            "target_70_180": 15.13,
+            "hyper_gt180": 22.13
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53706,
+              "rmse": 19.04,
+              "rmse_std": 3.12,
+              "mae": 13.67,
+              "ceg_a": 87.39,
+              "seg_norisk": 88.78,
+              "seg_risk": 0.2039,
+              "pi80_cov": 73.76
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4780,
+              "rmse": 14.1,
+              "rmse_std": 2.57,
+              "mae": 9.37,
+              "ceg_a": 91.44,
+              "seg_norisk": 94.68,
+              "seg_risk": 0.1284,
+              "pi80_cov": 81.7
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216943,
+              "rmse": 17.44,
+              "rmse_std": 5.16,
+              "mae": 10.76,
+              "ceg_a": 90.25,
+              "seg_norisk": 91.4,
+              "seg_risk": 0.1516,
+              "pi80_cov": 78.97
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18736,
+              "rmse": 15.52,
+              "rmse_std": 4.0,
+              "mae": 10.37,
+              "ceg_a": 92.62,
+              "seg_norisk": 93.7,
+              "seg_risk": 0.1419,
+              "pi80_cov": 81.29
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 511,
+              "rmse": 18.86,
+              "rmse_std": 11.33,
+              "mae": 14.67,
+              "ceg_a": 83.44,
+              "seg_norisk": 84.41,
+              "seg_risk": 0.2447,
+              "pi80_cov": 72.06
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58164,
+              "rmse": 16.12,
+              "rmse_std": 4.51,
+              "mae": 11.05,
+              "ceg_a": 90.84,
+              "seg_norisk": 88.58,
+              "seg_risk": 0.1883,
+              "pi80_cov": 77.47
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7393,
+              "rmse": 12.64,
+              "rmse_std": 5.67,
+              "mae": 9.0,
+              "ceg_a": 89.91,
+              "seg_norisk": 91.37,
+              "seg_risk": 0.1723,
+              "pi80_cov": 82.29
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7480,
+              "rmse": 10.93,
+              "rmse_std": 2.94,
+              "mae": 8.11,
+              "ceg_a": 96.02,
+              "seg_norisk": 93.42,
+              "seg_risk": 0.1445,
+              "pi80_cov": 81.8
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 52587,
+              "rmse": 10.28,
+              "rmse_std": 2.91,
+              "mae": 7.26,
+              "ceg_a": 97.35,
+              "seg_norisk": 96.23,
+              "seg_risk": 0.1178,
+              "pi80_cov": 83.54
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76062,
+              "rmse": 20.25,
+              "rmse_std": 4.14,
+              "mae": 14.35,
+              "ceg_a": 85.91,
+              "seg_norisk": 87.45,
+              "seg_risk": 0.2179,
+              "pi80_cov": 71.01
+            }
+          }
+        },
+        "60m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 493932,
+          "overall_open_rmse": 23.14,
+          "overall_open_rmse_std": 9.02,
+          "overall_open_mae": 16.76,
+          "overall_open_ceg_a": 79.71,
+          "overall_open_seg_norisk": 83.67,
+          "overall_open_seg_risk": 0.2549,
+          "overall_open_pi80_cov": 81.04,
+          "t1d_6set_subj_mean_rmse": 30.2,
+          "t1d_6set_dataset_mean_rmse": 30.54,
+          "hypo_lt70_f1": 0.4753,
+          "hypo_lt70_prec": 0.8826,
+          "hypo_lt70_rec": 0.3252,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 36.49,
+            "target_70_180": 23.24,
+            "hyper_gt180": 40.21
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53442,
+              "rmse": 29.94,
+              "rmse_std": 4.76,
+              "mae": 22.34,
+              "ceg_a": 71.22,
+              "seg_norisk": 76.97,
+              "seg_risk": 0.3211,
+              "pi80_cov": 75.51
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4678,
+              "rmse": 19.41,
+              "rmse_std": 3.96,
+              "mae": 13.7,
+              "ceg_a": 81.0,
+              "seg_norisk": 90.28,
+              "seg_risk": 0.1807,
+              "pi80_cov": 86.46
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216823,
+              "rmse": 29.29,
+              "rmse_std": 8.06,
+              "mae": 18.83,
+              "ceg_a": 77.19,
+              "seg_norisk": 81.86,
+              "seg_risk": 0.2544,
+              "pi80_cov": 78.63
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18466,
+              "rmse": 21.03,
+              "rmse_std": 6.53,
+              "mae": 14.7,
+              "ceg_a": 85.72,
+              "seg_norisk": 88.8,
+              "seg_risk": 0.1999,
+              "pi80_cov": 86.84
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 469,
+              "rmse": 37.09,
+              "rmse_std": 20.16,
+              "mae": 30.97,
+              "ceg_a": 54.14,
+              "seg_norisk": 60.57,
+              "seg_risk": 0.4785,
+              "pi80_cov": 62.61
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58014,
+              "rmse": 30.59,
+              "rmse_std": 8.06,
+              "mae": 22.3,
+              "ceg_a": 71.26,
+              "seg_norisk": 73.88,
+              "seg_risk": 0.359,
+              "pi80_cov": 71.23
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 7075,
+              "rmse": 17.54,
+              "rmse_std": 9.14,
+              "mae": 13.19,
+              "ceg_a": 79.39,
+              "seg_norisk": 85.5,
+              "seg_risk": 0.2366,
+              "pi80_cov": 87.63
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7402,
+              "rmse": 23.04,
+              "rmse_std": 7.1,
+              "mae": 17.38,
+              "ceg_a": 79.68,
+              "seg_norisk": 81.38,
+              "seg_risk": 0.2896,
+              "pi80_cov": 75.63
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51993,
+              "rmse": 19.79,
+              "rmse_std": 5.53,
+              "mae": 14.21,
+              "ceg_a": 85.56,
+              "seg_norisk": 87.4,
+              "seg_risk": 0.2207,
+              "pi80_cov": 82.4
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75570,
+              "rmse": 33.32,
+              "rmse_std": 6.47,
+              "mae": 24.64,
+              "ceg_a": 67.82,
+              "seg_norisk": 74.54,
+              "seg_risk": 0.354,
+              "pi80_cov": 71.22
+            }
+          }
+        },
+        "90m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 491521,
+          "overall_open_rmse": 28.31,
+          "overall_open_rmse_std": 12.13,
+          "overall_open_mae": 21.09,
+          "overall_open_ceg_a": 71.77,
+          "overall_open_seg_norisk": 77.99,
+          "overall_open_seg_risk": 0.3138,
+          "overall_open_pi80_cov": 81.12,
+          "t1d_6set_subj_mean_rmse": 38.3,
+          "t1d_6set_dataset_mean_rmse": 39.09,
+          "hypo_lt70_f1": 0.3633,
+          "hypo_lt70_prec": 0.8711,
+          "hypo_lt70_rec": 0.2295,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 49.11,
+            "target_70_180": 27.35,
+            "hyper_gt180": 51.72
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53178,
+              "rmse": 36.2,
+              "rmse_std": 6.32,
+              "mae": 27.47,
+              "ceg_a": 62.74,
+              "seg_norisk": 69.31,
+              "seg_risk": 0.3902,
+              "pi80_cov": 76.48
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4576,
+              "rmse": 20.54,
+              "rmse_std": 4.95,
+              "mae": 15.3,
+              "ceg_a": 77.96,
+              "seg_norisk": 89.45,
+              "seg_risk": 0.1994,
+              "pi80_cov": 89.15
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216703,
+              "rmse": 36.11,
+              "rmse_std": 9.8,
+              "mae": 23.79,
+              "ceg_a": 70.36,
+              "seg_norisk": 75.29,
+              "seg_risk": 0.3194,
+              "pi80_cov": 78.42
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18196,
+              "rmse": 22.99,
+              "rmse_std": 8.1,
+              "mae": 16.63,
+              "ceg_a": 82.14,
+              "seg_norisk": 86.57,
+              "seg_risk": 0.2249,
+              "pi80_cov": 89.22
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 427,
+              "rmse": 48.85,
+              "rmse_std": 27.16,
+              "mae": 42.5,
+              "ceg_a": 44.46,
+              "seg_norisk": 50.1,
+              "seg_risk": 0.6189,
+              "pi80_cov": 59.13
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 57864,
+              "rmse": 40.64,
+              "rmse_std": 10.73,
+              "mae": 30.38,
+              "ceg_a": 60.01,
+              "seg_norisk": 64.55,
+              "seg_risk": 0.4731,
+              "pi80_cov": 68.03
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 6773,
+              "rmse": 19.9,
+              "rmse_std": 11.26,
+              "mae": 15.53,
+              "ceg_a": 71.79,
+              "seg_norisk": 82.44,
+              "seg_risk": 0.2694,
+              "pi80_cov": 88.89
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7324,
+              "rmse": 32.24,
+              "rmse_std": 10.71,
+              "mae": 24.59,
+              "ceg_a": 66.45,
+              "seg_norisk": 71.35,
+              "seg_risk": 0.392,
+              "pi80_cov": 71.76
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51399,
+              "rmse": 25.27,
+              "rmse_std": 7.71,
+              "mae": 18.61,
+              "ceg_a": 76.53,
+              "seg_norisk": 81.05,
+              "seg_risk": 0.2814,
+              "pi80_cov": 81.79
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75081,
+              "rmse": 40.47,
+              "rmse_std": 8.08,
+              "mae": 30.67,
+              "ceg_a": 58.01,
+              "seg_norisk": 66.3,
+              "seg_risk": 0.433,
+              "pi80_cov": 71.71
+            }
+          }
+        }
+      },
+      "S4a_BW_GLYCO_SSM_OnlineRLS_ZeroInit": {
+        "15m": {
+          "overall_open_n_subj": 315,
+          "overall_open_n_win": 497581,
+          "overall_open_rmse": 7.18,
+          "overall_open_rmse_std": 3.34,
+          "overall_open_mae": 4.8,
+          "overall_open_ceg_a": 98.53,
+          "overall_open_seg_norisk": 97.84,
+          "overall_open_seg_risk": 0.0771,
+          "overall_open_pi80_cov": 77.95,
+          "t1d_6set_subj_mean_rmse": 9.04,
+          "t1d_6set_dataset_mean_rmse": 8.64,
+          "hypo_lt70_f1": 0.8302,
+          "hypo_lt70_prec": 0.8612,
+          "hypo_lt70_rec": 0.8013,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 8.45,
+            "target_70_180": 8.6,
+            "hyper_gt180": 11.24
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53838,
+              "rmse": 11.32,
+              "rmse_std": 2.39,
+              "mae": 7.86,
+              "ceg_a": 96.45,
+              "seg_norisk": 95.91,
+              "seg_risk": 0.1199,
+              "pi80_cov": 70.74
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4831,
+              "rmse": 7.25,
+              "rmse_std": 1.25,
+              "mae": 4.88,
+              "ceg_a": 98.59,
+              "seg_norisk": 98.87,
+              "seg_risk": 0.0684,
+              "pi80_cov": 77.23
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 217003,
+              "rmse": 9.39,
+              "rmse_std": 3.25,
+              "mae": 5.57,
+              "ceg_a": 97.56,
+              "seg_norisk": 97.2,
+              "seg_risk": 0.0807,
+              "pi80_cov": 79.55
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18871,
+              "rmse": 8.91,
+              "rmse_std": 2.17,
+              "mae": 5.99,
+              "ceg_a": 98.53,
+              "seg_norisk": 98.3,
+              "seg_risk": 0.0824,
+              "pi80_cov": 75.25
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 532,
+              "rmse": 8.25,
+              "rmse_std": 5.07,
+              "mae": 5.89,
+              "ceg_a": 98.46,
+              "seg_norisk": 96.66,
+              "seg_risk": 0.1026,
+              "pi80_cov": 78.43
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58239,
+              "rmse": 7.85,
+              "rmse_std": 2.9,
+              "mae": 4.72,
+              "ceg_a": 98.32,
+              "seg_norisk": 97.06,
+              "seg_risk": 0.08,
+              "pi80_cov": 79.87
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7553,
+              "rmse": 7.65,
+              "rmse_std": 3.07,
+              "mae": 5.26,
+              "ceg_a": 97.67,
+              "seg_norisk": 95.98,
+              "seg_risk": 0.1031,
+              "pi80_cov": 74.89
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7519,
+              "rmse": 4.27,
+              "rmse_std": 1.01,
+              "mae": 3.06,
+              "ceg_a": 99.85,
+              "seg_norisk": 98.79,
+              "seg_risk": 0.0544,
+              "pi80_cov": 81.65
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 100,
+              "n_windows": 52886,
+              "rmse": 4.19,
+              "rmse_std": 1.26,
+              "mae": 2.85,
+              "ceg_a": 99.87,
+              "seg_norisk": 99.46,
+              "seg_risk": 0.0464,
+              "pi80_cov": 82.33
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76309,
+              "rmse": 10.74,
+              "rmse_std": 2.16,
+              "mae": 7.26,
+              "ceg_a": 96.67,
+              "seg_norisk": 95.95,
+              "seg_risk": 0.1132,
+              "pi80_cov": 71.76
+            }
+          }
+        },
+        "30m": {
+          "overall_open_n_subj": 314,
+          "overall_open_n_win": 496362,
+          "overall_open_rmse": 13.98,
+          "overall_open_rmse_std": 5.4,
+          "overall_open_mae": 9.67,
+          "overall_open_ceg_a": 92.59,
+          "overall_open_seg_norisk": 92.8,
+          "overall_open_seg_risk": 0.1525,
+          "overall_open_pi80_cov": 78.04,
+          "t1d_6set_subj_mean_rmse": 17.35,
+          "t1d_6set_dataset_mean_rmse": 17.14,
+          "hypo_lt70_f1": 0.6722,
+          "hypo_lt70_prec": 0.8361,
+          "hypo_lt70_rec": 0.562,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 17.49,
+            "target_70_180": 15.21,
+            "hyper_gt180": 22.16
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53706,
+              "rmse": 19.09,
+              "rmse_std": 3.11,
+              "mae": 13.69,
+              "ceg_a": 87.36,
+              "seg_norisk": 88.74,
+              "seg_risk": 0.2043,
+              "pi80_cov": 73.26
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4780,
+              "rmse": 14.13,
+              "rmse_std": 2.6,
+              "mae": 9.38,
+              "ceg_a": 91.43,
+              "seg_norisk": 94.7,
+              "seg_risk": 0.1293,
+              "pi80_cov": 78.99
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216943,
+              "rmse": 17.5,
+              "rmse_std": 5.18,
+              "mae": 10.76,
+              "ceg_a": 90.21,
+              "seg_norisk": 91.38,
+              "seg_risk": 0.1511,
+              "pi80_cov": 79.53
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18736,
+              "rmse": 15.54,
+              "rmse_std": 4.01,
+              "mae": 10.37,
+              "ceg_a": 92.69,
+              "seg_norisk": 93.65,
+              "seg_risk": 0.1419,
+              "pi80_cov": 79.67
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 511,
+              "rmse": 18.97,
+              "rmse_std": 11.81,
+              "mae": 14.62,
+              "ceg_a": 85.02,
+              "seg_norisk": 85.07,
+              "seg_risk": 0.2366,
+              "pi80_cov": 72.73
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58164,
+              "rmse": 16.14,
+              "rmse_std": 4.6,
+              "mae": 10.98,
+              "ceg_a": 90.95,
+              "seg_norisk": 89.08,
+              "seg_risk": 0.1837,
+              "pi80_cov": 76.82
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7393,
+              "rmse": 12.62,
+              "rmse_std": 5.67,
+              "mae": 8.94,
+              "ceg_a": 90.2,
+              "seg_norisk": 91.71,
+              "seg_risk": 0.1691,
+              "pi80_cov": 79.5
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7480,
+              "rmse": 10.81,
+              "rmse_std": 2.8,
+              "mae": 7.96,
+              "ceg_a": 96.18,
+              "seg_norisk": 93.71,
+              "seg_risk": 0.141,
+              "pi80_cov": 78.13
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 52587,
+              "rmse": 10.3,
+              "rmse_std": 2.91,
+              "mae": 7.25,
+              "ceg_a": 97.34,
+              "seg_norisk": 96.24,
+              "seg_risk": 0.1167,
+              "pi80_cov": 79.07
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76062,
+              "rmse": 20.31,
+              "rmse_std": 4.13,
+              "mae": 14.35,
+              "ceg_a": 85.94,
+              "seg_norisk": 87.53,
+              "seg_risk": 0.2173,
+              "pi80_cov": 71.81
+            }
+          }
+        },
+        "60m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 493932,
+          "overall_open_rmse": 23.2,
+          "overall_open_rmse_std": 9.19,
+          "overall_open_mae": 16.7,
+          "overall_open_ceg_a": 79.93,
+          "overall_open_seg_norisk": 83.68,
+          "overall_open_seg_risk": 0.2536,
+          "overall_open_pi80_cov": 78.58,
+          "t1d_6set_subj_mean_rmse": 30.36,
+          "t1d_6set_dataset_mean_rmse": 30.76,
+          "hypo_lt70_f1": 0.5172,
+          "hypo_lt70_prec": 0.8352,
+          "hypo_lt70_rec": 0.3746,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 35.43,
+            "target_70_180": 23.51,
+            "hyper_gt180": 40.29
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53442,
+              "rmse": 30.08,
+              "rmse_std": 4.73,
+              "mae": 22.41,
+              "ceg_a": 71.07,
+              "seg_norisk": 76.69,
+              "seg_risk": 0.3229,
+              "pi80_cov": 74.02
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4678,
+              "rmse": 19.47,
+              "rmse_std": 4.08,
+              "mae": 13.63,
+              "ceg_a": 80.87,
+              "seg_norisk": 89.98,
+              "seg_risk": 0.1816,
+              "pi80_cov": 82.01
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216823,
+              "rmse": 29.47,
+              "rmse_std": 8.12,
+              "mae": 18.85,
+              "ceg_a": 77.14,
+              "seg_norisk": 81.75,
+              "seg_risk": 0.2541,
+              "pi80_cov": 79.14
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18466,
+              "rmse": 21.1,
+              "rmse_std": 6.63,
+              "mae": 14.68,
+              "ceg_a": 86.02,
+              "seg_norisk": 88.72,
+              "seg_risk": 0.201,
+              "pi80_cov": 83.36
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 469,
+              "rmse": 38.06,
+              "rmse_std": 21.59,
+              "mae": 31.64,
+              "ceg_a": 55.14,
+              "seg_norisk": 59.47,
+              "seg_risk": 0.4799,
+              "pi80_cov": 63.76
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58014,
+              "rmse": 30.71,
+              "rmse_std": 8.32,
+              "mae": 22.18,
+              "ceg_a": 71.78,
+              "seg_norisk": 74.1,
+              "seg_risk": 0.3527,
+              "pi80_cov": 73.09
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 7075,
+              "rmse": 17.42,
+              "rmse_std": 9.11,
+              "mae": 12.98,
+              "ceg_a": 79.96,
+              "seg_norisk": 85.8,
+              "seg_risk": 0.2339,
+              "pi80_cov": 83.12
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7402,
+              "rmse": 22.73,
+              "rmse_std": 6.88,
+              "mae": 16.96,
+              "ceg_a": 81.01,
+              "seg_norisk": 82.73,
+              "seg_risk": 0.2791,
+              "pi80_cov": 74.42
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51993,
+              "rmse": 19.85,
+              "rmse_std": 5.6,
+              "mae": 14.19,
+              "ceg_a": 85.53,
+              "seg_norisk": 87.35,
+              "seg_risk": 0.2194,
+              "pi80_cov": 78.82
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75570,
+              "rmse": 33.5,
+              "rmse_std": 6.51,
+              "mae": 24.63,
+              "ceg_a": 68.01,
+              "seg_norisk": 74.42,
+              "seg_risk": 0.3542,
+              "pi80_cov": 71.85
+            }
+          }
+        },
+        "90m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 491521,
+          "overall_open_rmse": 28.38,
+          "overall_open_rmse_std": 12.34,
+          "overall_open_mae": 21.05,
+          "overall_open_ceg_a": 72.13,
+          "overall_open_seg_norisk": 78.02,
+          "overall_open_seg_risk": 0.3119,
+          "overall_open_pi80_cov": 79.16,
+          "t1d_6set_subj_mean_rmse": 38.51,
+          "t1d_6set_dataset_mean_rmse": 39.4,
+          "hypo_lt70_f1": 0.4164,
+          "hypo_lt70_prec": 0.8279,
+          "hypo_lt70_rec": 0.2782,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 48.02,
+            "target_70_180": 27.64,
+            "hyper_gt180": 51.79
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53178,
+              "rmse": 36.34,
+              "rmse_std": 6.29,
+              "mae": 27.53,
+              "ceg_a": 62.86,
+              "seg_norisk": 68.98,
+              "seg_risk": 0.3923,
+              "pi80_cov": 75.2
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4576,
+              "rmse": 20.59,
+              "rmse_std": 5.06,
+              "mae": 15.21,
+              "ceg_a": 78.08,
+              "seg_norisk": 89.32,
+              "seg_risk": 0.1998,
+              "pi80_cov": 84.75
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216703,
+              "rmse": 36.28,
+              "rmse_std": 9.85,
+              "mae": 23.79,
+              "ceg_a": 70.41,
+              "seg_norisk": 75.31,
+              "seg_risk": 0.3186,
+              "pi80_cov": 79.54
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18196,
+              "rmse": 23.06,
+              "rmse_std": 8.24,
+              "mae": 16.62,
+              "ceg_a": 82.41,
+              "seg_norisk": 86.54,
+              "seg_risk": 0.2256,
+              "pi80_cov": 85.6
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 427,
+              "rmse": 50.34,
+              "rmse_std": 29.3,
+              "mae": 43.5,
+              "ceg_a": 45.53,
+              "seg_norisk": 48.36,
+              "seg_risk": 0.6219,
+              "pi80_cov": 61.86
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 57864,
+              "rmse": 40.83,
+              "rmse_std": 10.96,
+              "mae": 30.27,
+              "ceg_a": 60.64,
+              "seg_norisk": 64.92,
+              "seg_risk": 0.4682,
+              "pi80_cov": 71.26
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 6773,
+              "rmse": 19.73,
+              "rmse_std": 11.12,
+              "mae": 15.32,
+              "ceg_a": 72.77,
+              "seg_norisk": 82.79,
+              "seg_risk": 0.2652,
+              "pi80_cov": 84.67
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7324,
+              "rmse": 31.93,
+              "rmse_std": 10.51,
+              "mae": 24.14,
+              "ceg_a": 67.46,
+              "seg_norisk": 72.63,
+              "seg_risk": 0.3805,
+              "pi80_cov": 71.88
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51399,
+              "rmse": 25.32,
+              "rmse_std": 7.75,
+              "mae": 18.58,
+              "ceg_a": 76.65,
+              "seg_norisk": 80.98,
+              "seg_risk": 0.2793,
+              "pi80_cov": 78.89
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75081,
+              "rmse": 40.68,
+              "rmse_std": 8.12,
+              "mae": 30.71,
+              "ceg_a": 58.06,
+              "seg_norisk": 66.18,
+              "seg_risk": 0.4334,
+              "pi80_cov": 72.37
+            }
+          }
+        }
+      },
+      "S4b_BW_GLYCO_SSM_OnlineRLS_FullShot": {
+        "15m": {
+          "overall_open_n_subj": 315,
+          "overall_open_n_win": 497581,
+          "overall_open_rmse": 7.17,
+          "overall_open_rmse_std": 3.34,
+          "overall_open_mae": 4.8,
+          "overall_open_ceg_a": 98.55,
+          "overall_open_seg_norisk": 97.87,
+          "overall_open_seg_risk": 0.077,
+          "overall_open_pi80_cov": 77.98,
+          "t1d_6set_subj_mean_rmse": 9.03,
+          "t1d_6set_dataset_mean_rmse": 8.62,
+          "hypo_lt70_f1": 0.8339,
+          "hypo_lt70_prec": 0.861,
+          "hypo_lt70_rec": 0.8084,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 8.45,
+            "target_70_180": 8.6,
+            "hyper_gt180": 11.24
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53838,
+              "rmse": 11.31,
+              "rmse_std": 2.39,
+              "mae": 7.86,
+              "ceg_a": 96.46,
+              "seg_norisk": 95.92,
+              "seg_risk": 0.1201,
+              "pi80_cov": 70.71
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4831,
+              "rmse": 7.24,
+              "rmse_std": 1.25,
+              "mae": 4.87,
+              "ceg_a": 98.62,
+              "seg_norisk": 98.87,
+              "seg_risk": 0.068,
+              "pi80_cov": 77.29
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 217003,
+              "rmse": 9.39,
+              "rmse_std": 3.25,
+              "mae": 5.58,
+              "ceg_a": 97.56,
+              "seg_norisk": 97.19,
+              "seg_risk": 0.0807,
+              "pi80_cov": 79.54
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18871,
+              "rmse": 8.89,
+              "rmse_std": 2.17,
+              "mae": 5.98,
+              "ceg_a": 98.53,
+              "seg_norisk": 98.32,
+              "seg_risk": 0.0824,
+              "pi80_cov": 75.3
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 532,
+              "rmse": 8.21,
+              "rmse_std": 5.08,
+              "mae": 5.81,
+              "ceg_a": 98.56,
+              "seg_norisk": 97.18,
+              "seg_risk": 0.0992,
+              "pi80_cov": 79.18
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58239,
+              "rmse": 7.84,
+              "rmse_std": 2.89,
+              "mae": 4.72,
+              "ceg_a": 98.34,
+              "seg_norisk": 97.07,
+              "seg_risk": 0.0796,
+              "pi80_cov": 79.87
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7553,
+              "rmse": 7.64,
+              "rmse_std": 3.06,
+              "mae": 5.25,
+              "ceg_a": 97.7,
+              "seg_norisk": 96.03,
+              "seg_risk": 0.1026,
+              "pi80_cov": 74.9
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7519,
+              "rmse": 4.26,
+              "rmse_std": 0.99,
+              "mae": 3.04,
+              "ceg_a": 99.85,
+              "seg_norisk": 98.79,
+              "seg_risk": 0.0543,
+              "pi80_cov": 81.73
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 100,
+              "n_windows": 52886,
+              "rmse": 4.18,
+              "rmse_std": 1.26,
+              "mae": 2.84,
+              "ceg_a": 99.88,
+              "seg_norisk": 99.46,
+              "seg_risk": 0.0467,
+              "pi80_cov": 82.34
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76309,
+              "rmse": 10.73,
+              "rmse_std": 2.16,
+              "mae": 7.27,
+              "ceg_a": 96.67,
+              "seg_norisk": 95.96,
+              "seg_risk": 0.1131,
+              "pi80_cov": 71.71
+            }
+          }
+        },
+        "30m": {
+          "overall_open_n_subj": 314,
+          "overall_open_n_win": 496362,
+          "overall_open_rmse": 13.96,
+          "overall_open_rmse_std": 5.39,
+          "overall_open_mae": 9.66,
+          "overall_open_ceg_a": 92.59,
+          "overall_open_seg_norisk": 92.85,
+          "overall_open_seg_risk": 0.1516,
+          "overall_open_pi80_cov": 78.11,
+          "t1d_6set_subj_mean_rmse": 17.34,
+          "t1d_6set_dataset_mean_rmse": 17.12,
+          "hypo_lt70_f1": 0.6787,
+          "hypo_lt70_prec": 0.8318,
+          "hypo_lt70_rec": 0.5732,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 17.45,
+            "target_70_180": 15.2,
+            "hyper_gt180": 22.16
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53706,
+              "rmse": 19.09,
+              "rmse_std": 3.1,
+              "mae": 13.71,
+              "ceg_a": 87.33,
+              "seg_norisk": 88.77,
+              "seg_risk": 0.2045,
+              "pi80_cov": 73.22
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4780,
+              "rmse": 14.1,
+              "rmse_std": 2.6,
+              "mae": 9.37,
+              "ceg_a": 91.3,
+              "seg_norisk": 94.76,
+              "seg_risk": 0.1294,
+              "pi80_cov": 78.96
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216943,
+              "rmse": 17.5,
+              "rmse_std": 5.16,
+              "mae": 10.77,
+              "ceg_a": 90.2,
+              "seg_norisk": 91.37,
+              "seg_risk": 0.1514,
+              "pi80_cov": 79.49
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18736,
+              "rmse": 15.51,
+              "rmse_std": 3.99,
+              "mae": 10.36,
+              "ceg_a": 92.73,
+              "seg_norisk": 93.69,
+              "seg_risk": 0.1421,
+              "pi80_cov": 79.59
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 511,
+              "rmse": 18.87,
+              "rmse_std": 11.8,
+              "mae": 14.46,
+              "ceg_a": 85.08,
+              "seg_norisk": 85.1,
+              "seg_risk": 0.2327,
+              "pi80_cov": 74.15
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58164,
+              "rmse": 16.14,
+              "rmse_std": 4.6,
+              "mae": 10.98,
+              "ceg_a": 90.96,
+              "seg_norisk": 89.17,
+              "seg_risk": 0.1823,
+              "pi80_cov": 76.84
+            },
+            "Hall2018": {
+              "n_subj": 48,
+              "n_windows": 7393,
+              "rmse": 12.59,
+              "rmse_std": 5.65,
+              "mae": 8.91,
+              "ceg_a": 90.21,
+              "seg_norisk": 91.83,
+              "seg_risk": 0.1658,
+              "pi80_cov": 79.65
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7480,
+              "rmse": 10.78,
+              "rmse_std": 2.76,
+              "mae": 7.93,
+              "ceg_a": 96.27,
+              "seg_norisk": 93.66,
+              "seg_risk": 0.1402,
+              "pi80_cov": 78.34
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 52587,
+              "rmse": 10.28,
+              "rmse_std": 2.91,
+              "mae": 7.24,
+              "ceg_a": 97.32,
+              "seg_norisk": 96.26,
+              "seg_risk": 0.1159,
+              "pi80_cov": 79.15
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 76062,
+              "rmse": 20.31,
+              "rmse_std": 4.13,
+              "mae": 14.36,
+              "ceg_a": 85.97,
+              "seg_norisk": 87.58,
+              "seg_risk": 0.2172,
+              "pi80_cov": 71.79
+            }
+          }
+        },
+        "60m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 493932,
+          "overall_open_rmse": 23.13,
+          "overall_open_rmse_std": 9.18,
+          "overall_open_mae": 16.63,
+          "overall_open_ceg_a": 80.17,
+          "overall_open_seg_norisk": 83.72,
+          "overall_open_seg_risk": 0.2519,
+          "overall_open_pi80_cov": 78.63,
+          "t1d_6set_subj_mean_rmse": 30.32,
+          "t1d_6set_dataset_mean_rmse": 30.67,
+          "hypo_lt70_f1": 0.5278,
+          "hypo_lt70_prec": 0.818,
+          "hypo_lt70_rec": 0.3896,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 35.16,
+            "target_70_180": 23.54,
+            "hyper_gt180": 40.25
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53442,
+              "rmse": 30.06,
+              "rmse_std": 4.72,
+              "mae": 22.38,
+              "ceg_a": 71.22,
+              "seg_norisk": 76.65,
+              "seg_risk": 0.3227,
+              "pi80_cov": 74.0
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4678,
+              "rmse": 19.41,
+              "rmse_std": 4.15,
+              "mae": 13.56,
+              "ceg_a": 81.03,
+              "seg_norisk": 90.26,
+              "seg_risk": 0.1809,
+              "pi80_cov": 82.18
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216823,
+              "rmse": 29.48,
+              "rmse_std": 8.11,
+              "mae": 18.86,
+              "ceg_a": 77.16,
+              "seg_norisk": 81.72,
+              "seg_risk": 0.2541,
+              "pi80_cov": 79.12
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18466,
+              "rmse": 21.05,
+              "rmse_std": 6.65,
+              "mae": 14.62,
+              "ceg_a": 86.23,
+              "seg_norisk": 88.83,
+              "seg_risk": 0.1999,
+              "pi80_cov": 83.35
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 469,
+              "rmse": 37.68,
+              "rmse_std": 21.32,
+              "mae": 31.18,
+              "ceg_a": 55.6,
+              "seg_norisk": 57.65,
+              "seg_risk": 0.4799,
+              "pi80_cov": 64.6
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 58014,
+              "rmse": 30.71,
+              "rmse_std": 8.26,
+              "mae": 22.14,
+              "ceg_a": 71.82,
+              "seg_norisk": 74.13,
+              "seg_risk": 0.3514,
+              "pi80_cov": 73.04
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 7075,
+              "rmse": 17.31,
+              "rmse_std": 9.1,
+              "mae": 12.85,
+              "ceg_a": 80.6,
+              "seg_norisk": 86.04,
+              "seg_risk": 0.2289,
+              "pi80_cov": 83.39
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7402,
+              "rmse": 22.61,
+              "rmse_std": 6.84,
+              "mae": 16.87,
+              "ceg_a": 81.09,
+              "seg_norisk": 82.76,
+              "seg_risk": 0.2766,
+              "pi80_cov": 74.26
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51993,
+              "rmse": 19.75,
+              "rmse_std": 5.57,
+              "mae": 14.1,
+              "ceg_a": 85.73,
+              "seg_norisk": 87.43,
+              "seg_risk": 0.2177,
+              "pi80_cov": 78.79
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75570,
+              "rmse": 33.5,
+              "rmse_std": 6.49,
+              "mae": 24.62,
+              "ceg_a": 68.1,
+              "seg_norisk": 74.38,
+              "seg_risk": 0.3542,
+              "pi80_cov": 71.93
+            }
+          }
+        },
+        "90m": {
+          "overall_open_n_subj": 313,
+          "overall_open_n_win": 491521,
+          "overall_open_rmse": 28.26,
+          "overall_open_rmse_std": 12.32,
+          "overall_open_mae": 20.91,
+          "overall_open_ceg_a": 72.4,
+          "overall_open_seg_norisk": 78.22,
+          "overall_open_seg_risk": 0.3098,
+          "overall_open_pi80_cov": 79.25,
+          "t1d_6set_subj_mean_rmse": 38.44,
+          "t1d_6set_dataset_mean_rmse": 39.26,
+          "hypo_lt70_f1": 0.4354,
+          "hypo_lt70_prec": 0.8094,
+          "hypo_lt70_rec": 0.2978,
+          "glycemic_range_rmse": {
+            "hypo_lt70": 47.55,
+            "target_70_180": 27.69,
+            "hyper_gt180": 51.74
+          },
+          "per_dataset": {
+            "AZT1D": {
+              "n_subj": 25,
+              "n_windows": 53178,
+              "rmse": 36.29,
+              "rmse_std": 6.28,
+              "mae": 27.48,
+              "ceg_a": 62.88,
+              "seg_norisk": 68.95,
+              "seg_risk": 0.3925,
+              "pi80_cov": 75.38
+            },
+            "BIG_IDEA_LAB": {
+              "n_subj": 16,
+              "n_windows": 4576,
+              "rmse": 20.51,
+              "rmse_std": 5.17,
+              "mae": 15.1,
+              "ceg_a": 78.36,
+              "seg_norisk": 89.16,
+              "seg_risk": 0.1989,
+              "pi80_cov": 84.64
+            },
+            "Bris-T1D Open": {
+              "n_subj": 20,
+              "n_windows": 216703,
+              "rmse": 36.28,
+              "rmse_std": 9.85,
+              "mae": 23.78,
+              "ceg_a": 70.43,
+              "seg_norisk": 75.33,
+              "seg_risk": 0.3183,
+              "pi80_cov": 79.53
+            },
+            "CGMacros": {
+              "n_subj": 45,
+              "n_windows": 18196,
+              "rmse": 23.0,
+              "rmse_std": 8.27,
+              "mae": 16.55,
+              "ceg_a": 82.73,
+              "seg_norisk": 86.59,
+              "seg_risk": 0.2247,
+              "pi80_cov": 85.76
+            },
+            "D1NAMO": {
+              "n_subj": 7,
+              "n_windows": 427,
+              "rmse": 49.69,
+              "rmse_std": 28.86,
+              "mae": 42.46,
+              "ceg_a": 46.53,
+              "seg_norisk": 50.23,
+              "seg_risk": 0.6059,
+              "pi80_cov": 63.14
+            },
+            "HUPA-UCM": {
+              "n_subj": 25,
+              "n_windows": 57864,
+              "rmse": 40.83,
+              "rmse_std": 10.84,
+              "mae": 30.2,
+              "ceg_a": 60.79,
+              "seg_norisk": 64.98,
+              "seg_risk": 0.4657,
+              "pi80_cov": 71.38
+            },
+            "Hall2018": {
+              "n_subj": 47,
+              "n_windows": 6773,
+              "rmse": 19.57,
+              "rmse_std": 11.11,
+              "mae": 15.16,
+              "ceg_a": 73.44,
+              "seg_norisk": 83.07,
+              "seg_risk": 0.2634,
+              "pi80_cov": 84.51
+            },
+            "ShanghaiT1DM": {
+              "n_subj": 12,
+              "n_windows": 7324,
+              "rmse": 31.73,
+              "rmse_std": 10.57,
+              "mae": 24.01,
+              "ceg_a": 67.23,
+              "seg_norisk": 72.73,
+              "seg_risk": 0.3797,
+              "pi80_cov": 71.99
+            },
+            "ShanghaiT2DM": {
+              "n_subj": 99,
+              "n_windows": 51399,
+              "rmse": 25.14,
+              "rmse_std": 7.68,
+              "mae": 18.41,
+              "ceg_a": 76.9,
+              "seg_norisk": 81.34,
+              "seg_risk": 0.2759,
+              "pi80_cov": 79.05
+            },
+            "T1DM-UOM": {
+              "n_subj": 17,
+              "n_windows": 75081,
+              "rmse": 40.71,
+              "rmse_std": 8.11,
+              "mae": 30.71,
+              "ceg_a": 58.13,
+              "seg_norisk": 66.19,
+              "seg_risk": 0.4333,
+              "pi80_cov": 72.31
+            }
+          }
+        }
+      }
+    }
+  },
+  "glucobench": {
+    "dubosson": {
+      "S0_Base_Ridge": {
+        "id_median_rmse": 11.9897,
+        "id_median_mae": 9.8736,
+        "id_mean_rmse": 24.2549,
+        "id_mean_mae": 14.1159,
+        "id_ceg_a_60m": 61.11,
+        "id_seg_norisk_60m": 65.28,
+        "od_median_rmse": 15.512,
+        "od_median_mae": 11.905,
+        "od_mean_rmse": 26.6564,
+        "od_mean_mae": 16.0624,
+        "od_ceg_a_60m": 66.94,
+        "od_seg_norisk_60m": 72.16
+      },
+      "S1_CID_Ridge": {
+        "id_median_rmse": 12.4435,
+        "id_median_mae": 10.093,
+        "id_mean_rmse": 23.6795,
+        "id_mean_mae": 13.9141,
+        "id_ceg_a_60m": 58.82,
+        "id_seg_norisk_60m": 64.31,
+        "od_median_rmse": 15.259,
+        "od_median_mae": 11.9683,
+        "od_mean_rmse": 26.6968,
+        "od_mean_mae": 16.0265,
+        "od_ceg_a_60m": 66.51,
+        "od_seg_norisk_60m": 70.45
+      },
+      "S2_Full_HuberPhysio": {
+        "id_median_rmse": 10.7959,
+        "id_median_mae": 8.9435,
+        "id_mean_rmse": 23.8922,
+        "id_mean_mae": 13.4434,
+        "id_ceg_a_60m": 61.32,
+        "id_seg_norisk_60m": 64.44,
+        "od_median_rmse": 14.7804,
+        "od_median_mae": 11.4965,
+        "od_mean_rmse": 27.2102,
+        "od_mean_mae": 16.0053,
+        "od_ceg_a_60m": 66.91,
+        "od_seg_norisk_60m": 70.68
+      },
+      "S3_Full_Hybrid_GBDT": {
+        "id_median_rmse": 10.7624,
+        "id_median_mae": 8.7848,
+        "id_mean_rmse": 23.8534,
+        "id_mean_mae": 13.4025,
+        "id_ceg_a_60m": 61.46,
+        "id_seg_norisk_60m": 64.31,
+        "od_median_rmse": 14.8494,
+        "od_median_mae": 11.5122,
+        "od_mean_rmse": 27.1839,
+        "od_mean_mae": 15.9839,
+        "od_ceg_a_60m": 67.08,
+        "od_seg_norisk_60m": 70.96
+      },
+      "S4_BW_GLYCO_SSM_RLS": {
+        "id_median_rmse": 10.7473,
+        "id_median_mae": 8.772,
+        "id_mean_rmse": 23.9079,
+        "id_mean_mae": 13.3659,
+        "id_ceg_a_60m": 61.32,
+        "id_seg_norisk_60m": 63.47,
+        "od_median_rmse": 14.7676,
+        "od_median_mae": 11.4904,
+        "od_mean_rmse": 27.2063,
+        "od_mean_mae": 15.9822,
+        "od_ceg_a_60m": 67.27,
+        "od_seg_norisk_60m": 70.6
+      }
+    },
+    "weinstock": {
+      "S0_Base_Ridge": {
+        "id_median_rmse": 13.5411,
+        "id_median_mae": 11.286,
+        "id_mean_rmse": 24.9123,
+        "id_mean_mae": 15.7621,
+        "id_ceg_a_60m": 70.96,
+        "id_seg_norisk_60m": 75.45,
+        "od_median_rmse": 15.305,
+        "od_median_mae": 12.8823,
+        "od_mean_rmse": 27.1027,
+        "od_mean_mae": 17.4936,
+        "od_ceg_a_60m": 67.01,
+        "od_seg_norisk_60m": 71.3
+      },
+      "S1_CID_Ridge": {
+        "id_median_rmse": 13.4108,
+        "id_median_mae": 11.2717,
+        "id_mean_rmse": 24.6775,
+        "id_mean_mae": 15.5606,
+        "id_ceg_a_60m": 70.97,
+        "id_seg_norisk_60m": 75.54,
+        "od_median_rmse": 15.1461,
+        "od_median_mae": 12.73,
+        "od_mean_rmse": 26.7681,
+        "od_mean_mae": 17.222,
+        "od_ceg_a_60m": 67.29,
+        "od_seg_norisk_60m": 71.39
+      },
+      "S2_Full_HuberPhysio": {
+        "id_median_rmse": 12.3395,
+        "id_median_mae": 10.315,
+        "id_mean_rmse": 24.5243,
+        "id_mean_mae": 15.0762,
+        "id_ceg_a_60m": 73.22,
+        "id_seg_norisk_60m": 76.24,
+        "od_median_rmse": 14.1305,
+        "od_median_mae": 11.8243,
+        "od_mean_rmse": 26.7146,
+        "od_mean_mae": 16.8113,
+        "od_ceg_a_60m": 68.94,
+        "od_seg_norisk_60m": 72.22
+      },
+      "S3_Full_Hybrid_GBDT": {
+        "id_median_rmse": 11.8901,
+        "id_median_mae": 9.9153,
+        "id_mean_rmse": 24.0347,
+        "id_mean_mae": 14.6025,
+        "id_ceg_a_60m": 74.14,
+        "id_seg_norisk_60m": 77.75,
+        "od_median_rmse": 13.7458,
+        "od_median_mae": 11.4859,
+        "od_mean_rmse": 26.249,
+        "od_mean_mae": 16.3609,
+        "od_ceg_a_60m": 69.99,
+        "od_seg_norisk_60m": 73.56
+      },
+      "S3b_PhysioKalman_SSM_GPU": {
+        "id_median_rmse": 11.8721,
+        "id_median_mae": 9.9484,
+        "id_mean_rmse": 24.0345,
+        "id_mean_mae": 14.6324,
+        "id_ceg_a_60m": 74.16,
+        "id_seg_norisk_60m": 77.88,
+        "od_median_rmse": 13.7566,
+        "od_median_mae": 11.5197,
+        "od_mean_rmse": 26.349,
+        "od_mean_mae": 16.4077,
+        "od_ceg_a_60m": 70.04,
+        "od_seg_norisk_60m": 73.58
+      },
+      "S3c_BW_GLYCO_SSM_Hybrid": {
+        "id_median_rmse": 11.8258,
+        "id_median_mae": 9.8692,
+        "id_mean_rmse": 23.9728,
+        "id_mean_mae": 14.5645,
+        "id_ceg_a_60m": 74.26,
+        "id_seg_norisk_60m": 77.77,
+        "od_median_rmse": 13.6864,
+        "od_median_mae": 11.4579,
+        "od_mean_rmse": 26.2098,
+        "od_mean_mae": 16.3267,
+        "od_ceg_a_60m": 70.1,
+        "od_seg_norisk_60m": 73.66
+      },
+      "S4_BW_GLYCO_SSM_RLS": {
+        "id_median_rmse": 11.7653,
+        "id_median_mae": 9.8156,
+        "id_mean_rmse": 24.0766,
+        "id_mean_mae": 14.5594,
+        "id_ceg_a_60m": 74.1,
+        "id_seg_norisk_60m": 77.83,
+        "od_median_rmse": 13.6907,
+        "od_median_mae": 11.4553,
+        "od_mean_rmse": 26.3294,
+        "od_mean_mae": 16.3417,
+        "od_ceg_a_60m": 69.98,
+        "od_seg_norisk_60m": 73.69
+      }
+    }
+  }
+}

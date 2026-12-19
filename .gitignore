@@ -1,0 +1,38 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.nbc
+*.nbi
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Raw third-party datasets (download from official upstream sources)
+t1d-forecast/data/glucofm/*.parquet
+t1d-forecast/data/glucobench/raw_data/
+t1d-forecast/data/glucobench/*.zip
+t1d-forecast/data/seg_risk_table.npy
+
+# Large binary checkpoints (generated locally via training scripts)
+*.pt
+*.pth
+*.pkl
+*.ckpt
+*.onnx
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

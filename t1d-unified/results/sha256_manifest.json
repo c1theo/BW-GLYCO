@@ -1,0 +1,18 @@
+{
+  "ablation_noma_u0_static_mpc.json": "9f617b68563a94581297a4ac95b584a3cc5bd8986680f493af04c7181f33d2d5",
+  "ablation_noma_u1_plus_cid.json": "84b1107ed6e920b4411c7c92d979c8b6cde1de31711549c6d178ef8bb20e1151",
+  "ablation_noma_u2_plus_conformal.json": "e001cfbf8201eed71c84ce9158bd37f6aea082c445b5d895e28142037af4ae85",
+  "ablation_noma_u3_plus_si.json": "32bdd47dd1ed54088fb79d4dde789432b299acdd8e29d751f48a7561703e575b",
+  "ablation_noma_u4_full.json": "d3cfcdb8fd4b3b4ec37d884e4ecda6d0dda0f5306e17cb31bb82255b24a7caf3",
+  "bw_glyco_unified_ma_30p_3s.json": "4c7104a16068d301fc5f48d0a63ebae1de63e9b36abb1400ea124c6bab164bd4",
+  "bw_glyco_unified_noma_30p_3s.json": "6850dedaadc53af4422a28c826a12b2d613eb70c9fcfd8d62b3487c05ed9d4db",
+  "stress_1_noise2x_unified_noma.json": "9b23f6e02560a01454681bdac4cf92284a2d8e683dbce923b75d4a4abe17e320",
+  "stress_2a_si_plus30_unified_noma.json": "18ef61fd0718ee9c361ccba90e886afe1abd1990fd51ba00238f62047450a58d",
+  "stress_2b_si_minus30_unified_noma.json": "1abc9b25916eff85905977f70876ffd517ad5a2267c51676d58c5c3a7bbfe6c0",
+  "stress_3_dropout30m_unified_noma.json": "3174b2dbf9357b4960aaae183648640f56f15cf64169f2f80f679f56d25118c4",
+  "stress_4_complow_unified_noma.json": "b04f4d3fd978b24fac34a77a6a8893c0a63546bc3d142a10d227059dad46fe0b",
+  "stress_5_irregular_unified_noma.json": "6d03fe292694db29b17b999a1474800ee0bd01d28dd0fbb06625ed648d1909ed",
+  "stress_6_occlusion_unified_noma.json": "5756b01860030ee56312f9d21952e1ad5f3311efeb0036073051b70e52e1167c",
+  "stress_6b_carb40_unified_ma.json": "7c12bd405cbe3d04f5d7640d2764feefd0947073729b060311ee26870c78f78d",
+  "summary.json": "1b9cf9d7a941396ba0f9988efb82a0f614e1a6cd37c1493507e6d4dc8c4ac2b7"
+}
